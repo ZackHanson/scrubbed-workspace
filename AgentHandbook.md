@@ -31,6 +31,13 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 2: playbook version 2026-12-02.3 on `docs/playbook-setup-lessons`, based
+on `docs/playbook-concise`, applies lessons from the synthetic setup trial:
+establish test/real use early, explain Gmail enrollment and verify scope, preserve
+connection errors, explain the installed components and report capability
+milestones. All four goals and real-data activation requirements remain in place.
+Documentation only; no application or machine configuration changed.
+
 December 2: playbook version 2026-12-02.2 on `docs/playbook-concise`, branched from
 `docs/playbook-four-goals`, consolidates repeated verification summaries into
 section 7 and tightens setup, access and handover wording. Four-goal structure,

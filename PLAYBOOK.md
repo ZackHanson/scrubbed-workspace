@@ -1,6 +1,6 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-02.2**
+**Playbook version: 2026-12-02.3**
 
 Deliver the four outcomes in [README.md](README.md): inspect the recipient's
 computer, choose software, build or adapt the application, install, test and teach
@@ -54,6 +54,10 @@ wait before dependent work and continue independent implementation meanwhile.
 
 Establish these decisions in plain language rather than an opening questionnaire:
 
+- **Test or real use:** establish early whether this setup will use only invented
+  messages or activate real-data processing. A production-like test keeps the
+  safeguards but grants no authority to import real mail. Use a dedicated test
+  source containing invented messages only.
 - **Email scope:** account and folder/label, start point for new mail and a separate
   bounded backfill if wanted. Recommend a dedicated folder when useful. Never
   silently import an entire mailbox.
@@ -71,6 +75,9 @@ For organizational or regulated material, establish the user's authority and
 applicable storage, external-processing and retention requirements. Setup consent
 does not replace those requirements. Keep affected real-data features blocked
 when required approval or protection is unresolved.
+Continue the synthetic demonstration while those real-use requirements are
+unresolved. Verify the required storage protections; do not turn one particular
+OS encryption feature into an extra prerequisite without an applicable requirement.
 
 ### Keep one resume record
 
@@ -194,6 +201,16 @@ remaining integration check honestly. A message cannot select the test profile.
 
 ### Keep source access and private state local
 
+Before enrollment, explain what each connection does: the email provider supplies
+source messages, the local runtime/model scrubs them, and the chosen AI reads only
+released copies. Prefer supported narrow OAuth access over broader credentials.
+For Gmail desktop OAuth, follow the current
+[official setup guidance](https://developers.google.com/workspace/gmail/api/quickstart/python):
+reuse an approved registration or guide project/API, consent and Desktop app
+client setup as needed. Explain that this Google Cloud registration identifies
+the local app for Gmail sign-in; it does not host the workspace or supply the
+scrubbing model. Keep downloaded client configuration in protected local state.
+
 Enroll the selected account through supported system-browser/device sign-in or
 secure local credential entry. Use established authentication libraries, narrowest
 supported read-only scopes, verified TLS and expected-account binding. Explain
@@ -202,6 +219,13 @@ code. Native OAuth requires
 PKCE, request/callback binding and a short-lived loopback callback. Keep codes,
 tokens and callback URLs out of logs and your context. Use the platform credential
 store; configuration holds references, not secrets.
+
+After sign-in, verify the expected account and selected folder/label exist before
+starting intake. Guide creation of a missing folder/label with applicable user
+authority; never fall back to the inbox or broaden scope. Show connection outcome
+and actionable fixed errors persistently, separately from inbox/queue status.
+Test missing folders/labels and failed enrollment so routine refreshes cannot
+hide errors.
 
 Test retrieval/renewal under the actual worker account. Wrong-account renewal
 pauses the source instead of reusing its cursor. Check official provider guidance
@@ -497,6 +521,10 @@ Walk the user through these four actions before technical handover:
 3. Check status, pause, confirm a new synthetic message waits, then resume.
 4. Restart/reopen the installation and verify operation and pauses persist.
 
+Explain which installed local runtime/model performs scrubbing, which service
+supplies email and how the selected AI reads released copies. Have the user locate
+each relevant application rather than assuming a provider console is the workspace.
+
 Leave a short local user runbook with installed launchers/commands, selected
 source scope, AI reading method, review steps, pause semantics, stop reasons and
 repair paths. Include startup/sleep behavior, privacy limits, retention,
@@ -504,7 +532,12 @@ backup/restore, update/rollback/uninstall and reporting instructions. Keep exact
 verified bootstrap/resume commands, dependency/model manifests, developer source,
 tests and evidence alongside it. Daily operation should not require reading them.
 
-Report each goal's status, evidence and smallest remaining step. Call it
+Report each goal's status, evidence and smallest remaining step. Distinguish a
+local synthetic demo, verified source integration, verified AI reading route,
+verified startup/recovery and authorized real-data operation. A component milestone
+does not establish that the complete workspace is ready; local review alone
+leaves goal 2 unfinished. Synthetic testing may complete all four demonstrations
+without real-data activation. Call it
 "installed and tested" only after all four demonstrations pass on the recipient's
 installation; "live and operating" requires authorized, user-confirmed real-data
 checks. Record pending activation in handover and receipt. Report selected
