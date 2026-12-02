@@ -31,6 +31,12 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 2: playbook version 2026-12-02.2 on `docs/playbook-concise`, branched from
+`docs/playbook-four-goals`, consolidates repeated verification summaries into
+section 7 and tightens setup, access and handover wording. Four-goal structure,
+privacy requirements and selected-extension checks are retained. Documentation
+only; no installation or activation.
+
 December 2: playbook version 2026-12-02.1 reorganizes setup around README's four
 outcomes: automatic local copies, an isolated AI-readable destination, private
 review and persistent status/pause/resume controls. App-managed cloud processing,

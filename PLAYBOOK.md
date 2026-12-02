@@ -1,32 +1,28 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-02.1**
+**Playbook version: 2026-12-02.2**
 
-You are the coding agent responsible for delivering the four outcomes in
-[README.md](README.md). Inspect the recipient's computer, choose suitable software,
-build or adapt the application, install it, test it and teach the user to operate
-it. This repository supplies instructions, not an application you can assume is
-installed. Reuse approved source when available; otherwise implement the system.
-No access to the author's machine or private code is needed.
+Deliver the four outcomes in [README.md](README.md): inspect the recipient's
+computer, choose software, build or adapt the application, install, test and teach
+its use. This repository supplies instructions, not an installed application.
+Reuse approved source or implement the system; no access to the author's machine
+or private code is needed.
 
 ## The result to deliver
 
-| README goal | Required behavior | Proof before handover |
-| --- | --- | --- |
-| 1. Email automatically copied and scrubbed locally | A background worker watches the selected source, processes bounded copies on this computer and leaves the mailbox unchanged. | New synthetic messages arrive without manual imports; repeated polls and a restart neither lose nor duplicate them. |
-| 2. An AI-readable workspace containing only processed copies | A separate destination exposes only copies that passed local privacy checks. The selected AI can read it without access to originals or private review state. | The actual reading route retrieves a released synthetic copy and cannot retrieve planted private canaries. |
-| 3. A private review place for uncertain messages | Held messages stay outside the AI destination. The user can inspect, correct, retry or reject them locally. | The user resolves a synthetic hold; edited content passes the same checks before publication. |
-| 4. Check, pause and resume | Installed controls show health and queues, persist pauses and resume only eligible work. | Pause blocks new intake/publication and survives restart. Resume preserves unresolved stops and avoids duplicate work. |
+| README goal | Required behavior |
+| --- | --- |
+| 1. Automatic local copying and scrubbing | A background worker watches the selected source, processes bounded copies locally and leaves the mailbox unchanged. |
+| 2. An AI-readable workspace of processed copies | A separate destination exposes only checked copies. The selected AI cannot access originals or private review state. |
+| 3. Private review | The user can inspect, correct, retry or reject held messages outside the AI destination. |
+| 4. Check, pause and resume | Installed controls show health and queues, persist pauses and resume only eligible work. |
 
-These four outcomes define the core installation. The user's chosen AI must be
-able to read the destination. That AI may be local or cloud-based; the core does
-not require an app-managed cloud API, automatic result collection or reply sending.
-Offer those extensions only for a stated user need; see section 9. A missing
-optional API account must not block the core workspace.
+Sections 7–8 define verification and handover. The reading AI may be local or
+cloud-based. App-managed cloud APIs, result collection and reply sending are
+optional extensions (section 9); missing API accounts must not block the core.
 
-Scrubbing reduces risk; it cannot guarantee anonymity. Local models can miss
-identifiers and identifying combinations. Explain this limit before real use.
-A finite test pass is evidence, not proof that all future email is safe.
+Explain before real use: scrubbing cannot guarantee anonymity. Models can miss
+identifiers and identifying combinations; passing tests cannot prove future safety.
 
 ## 1. Lead setup and preserve progress
 
@@ -51,11 +47,10 @@ with that access and open this playbook there. A chat-only session cannot claim
 to have installed or verified the system. Never request blanket elevated access
 or remote-access changes as a setup shortcut.
 
-Inspect first. Reuse recorded answers and permissions. Make routine technical
-choices yourself. Ask only for missing decisions that affect the result, when
-they become relevant. Explain the practical effect and recommend one suitable
-option. Give one manual step with an expected result at a time. Wait for that
-result before dependent work; continue independent implementation meanwhile.
+Inspect first, reuse recorded answers/permissions and make routine technical
+choices. Ask only for relevant missing decisions, explaining the effect and
+recommending an option. Give manual steps one at a time with an expected result;
+wait before dependent work and continue independent implementation meanwhile.
 
 Establish these decisions in plain language rather than an opening questionnaire:
 
@@ -98,17 +93,15 @@ diagnostics. Record:
 - Installation steps, launch commands, startup-worker identity and protected
   configuration/credential references.
 
-Private paths and account bindings belong in protected local configuration,
-not public diagnostics or Git. Label evidence as deterministic tests, actual local
+Keep private paths/account bindings in protected local configuration, outside
+public diagnostics and Git. Label evidence as deterministic tests, actual local
 inference, installed runtime, external synthetic integration or user-local
-observation. A mock proves only what it exercises. Mark optional features
-`not_selected`; do not count them as passes.
+observation. Mark unselected features `not_selected`, not passed.
 
-Give brief updates at meaningful stages: what works, what is blocked and what
-comes next. If setup is paused, stop changes and new jobs, preserve work, record
-the resume point and wait. Missing access to one component must not prevent
-independent code/tests using synthetic substitutes. A placeholder or command
-that always says "blocked" remains unfinished code.
+Report progress, blockers and next steps at meaningful stages. On setup pause,
+stop changes/new jobs, preserve work, record the resume point and wait. Continue
+independent code/tests with synthetic substitutes for unavailable components;
+placeholders that always report "blocked" remain unfinished.
 
 ## 2. Prepare the host and build one working route
 
@@ -119,9 +112,8 @@ usable RAM/GPU memory, free disk, relevant tools and permissions using read-only
 content-free probes. Avoid personal-folder sweeps, credential-store enumeration
 and full system dumps. Verify existing software before reusing it.
 
-Choose a maintained stack suited to the host. No particular language, UI toolkit,
-database, inference runtime or model is required. Prefer a small maintainable
-application with transactional state, an installed launcher and a local reviewer.
+Choose a small, maintained stack suited to the host, with transactional state,
+an installed launcher and a local reviewer; no specific technology is required.
 Separate intake, scrubbing, release policy, private storage, published-copy
 storage, worker controls and UI responsibilities. Add external transports only
 for the selected route.
@@ -130,7 +122,6 @@ Resolve dependencies in order. Bootstrap with an available OS shell or native
 installer, not a missing interpreter. Install the runtime before its environment
 and packages, then application dependencies, inference runtime and weights.
 Install Git, compilers, drivers or extra package managers only when needed.
-Missing prerequisites are setup work, not homework for the user.
 
 Use current official documentation and trusted sources. Verify the exact
 publisher/artifact through supported signatures or authenticated published
@@ -175,10 +166,9 @@ retained, schema failures, exception rate, cold/warm latency, memory and sustain
 throughput. Set thresholds before tuning: zero known identifier leaks in the
 suite, all mandatory holds caught and all designated routine examples usefully
 processed. Derive labeled release/hold/ignore cases from the recorded privacy
-rules and invented workload scenarios. Propose concrete latency and exception-rate
-targets for that workload and record them before tuning; ask only for unresolved
-user tradeoffs. Compare
-additional feasible candidates as needed; a download/listing is not a quality test.
+rules and invented workload scenarios. Record concrete latency and exception-rate
+targets before tuning; ask only for unresolved user tradeoffs. Compare additional
+candidates as needed; a download/listing is not a quality test.
 Record measured selection rationale and a known-good configuration. If no local
 candidate passes, explain measured limits and keep real publication disabled.
 Never substitute cloud scrubbing or lower privacy gates. Do not invent benchmark
@@ -200,9 +190,6 @@ and private profiles/state. Stub an unavailable external service at its transpor
 boundary; implement the production adapter and enrollment, then record the
 remaining integration check honestly. A message cannot select the test profile.
 
-**Stage complete:** verified prerequisites and actual local inference work, the
-synthetic route publishes a useful copy and a held message stays private.
-
 ## 3. Goal 1 — Copy and scrub email automatically on this computer
 
 ### Keep source access and private state local
@@ -211,7 +198,7 @@ Enroll the selected account through supported system-browser/device sign-in or
 secure local credential entry. Use established authentication libraries, narrowest
 supported read-only scopes, verified TLS and expected-account binding. Explain
 broader required scopes before consent and still enforce read-only behavior in
-code. Never request a normal account password in chat. Native OAuth requires
+code. Native OAuth requires
 PKCE, request/callback binding and a short-lived loopback callback. Keep codes,
 tokens and callback URLs out of logs and your context. Use the platform credential
 store; configuration holds references, not secrets.
@@ -281,10 +268,8 @@ Use three explicit outcomes:
   needs local review.
 - `ignore`: a user-selected excluded category, with a content-free decision record.
 
-Do not restrict publication to emails containing an actionable request.
-Informational email in the selected scope also needs a useful processed copy
-unless explicitly excluded. A work-category restriction is a recorded user choice,
-not a hidden default.
+Process informational email too, unless the user explicitly excludes it; never
+silently restrict publication to actionable requests or a work category.
 
 Atomically record release and its publication queue entry, binding exact content
 digest/version, model/prompt/audit/policy versions and destination. Recheck those
@@ -292,9 +277,6 @@ bindings, policy validity and stops before publication. Edits/revoked rules
 invalidate unpublished releases. Invalid/incomplete output creates no released
 artifact. Shadow mode records would-release/would-hold privately without exposing
 real copies to AI.
-
-**Stage complete:** new synthetic mail is processed automatically and read-only;
-batch/restart checks pass; useful copies and mandatory holds match policy.
 
 ## 4. Goal 2 — Give the AI access to processed copies only
 
@@ -332,14 +314,12 @@ the reading AI only the released destination. Block access to private reviewer
 routes, databases and local services too. Explain any required permission change
 and obtain applicable authority.
 
-If that agent cannot be restricted, continue independent implementation and offer
-an isolated session or export of released text into a separate AI context. Record
-the access check as blocked if no acceptable route is selected. Obtain the user's
-choice and test it; never
-silently grant original-mail access or claim folder-only isolation. Do not use a
-broadly privileged setup session as proof of isolated reading. Before real intake,
-separate that session from private runtime content; use content-free diagnostics
-and user-local checks for ongoing support.
+If the agent cannot be restricted, offer an isolated session or released-text
+export to a separate AI context. Obtain and test the user's choice; leave access
+blocked without an acceptable route and continue independent implementation.
+Never grant original-mail access silently or use a broadly privileged setup
+session as proof of isolation. Separate that session from private runtime content
+before real intake; use content-free diagnostics and user-local support checks.
 
 Plant synthetic canaries in originals, candidates, holds, maps and private logs.
 With the actual reading identity/tools, prove released content is readable and
@@ -352,9 +332,6 @@ If the route uploads copies, verify current service permissions, retention/train
 settings and relevant organizational conditions. Keep credentials/destinations
 local. Local read-only use needs no paid API. Remote destinations never receive
 originals or holds.
-
-**Stage complete:** the chosen AI reads useful synthetic released copies through
-its actual route; access-boundary and artifact-content tests pass.
 
 ## 5. Goal 3 — Provide a separate private review place
 
@@ -371,8 +348,8 @@ Host/origin validation, CSRF protection and authorized WebSockets where applicab
 Test hostile content, cross-origin and DNS-rebinding attempts. Do not expose a LAN
 listener, tunnel or remote reviewer as a convenience.
 
-Every correction/retry passes the same full scrub, audit and release policy.
-There is no "reviewed" bypass. Bind decisions to current content/policy versions;
+Every correction/retry passes the full scrub, audit and release policy, without
+a "reviewed" bypass. Bind decisions to current content/policy versions;
 reject stale clicks/concurrent edits. Failed checks preserve drafts privately and
 explain remaining problems. Rejection records a durable decision so polling does
 not recreate the hold.
@@ -381,16 +358,10 @@ Notifications contain counts/opaque references only. Have the user inspect real
 originals here, never through setup-agent screenshots, tool results or chat.
 Request a fixed outcome such as "passed" or "still held".
 
-**Stage complete:** demonstrate hold, inert preview, correction, failed retry,
-successful rechecked release and rejection with invented messages. Held or
-edited-but-unchecked content never becomes AI-readable.
-
 ## 6. Goal 4 — Make checking, pausing and resuming dependable
 
-Provide an installed launcher with **Status**, **Pause**, **Resume** and **Stop**,
-plus exact equivalent commands for this installation. Runbook commands must
-actually exist and work from a new process. Daily use must not require a coding
-agent session.
+Install a launcher with **Status**, **Pause**, **Resume** and **Stop**, plus
+equivalent commands verified from a new process. Daily use needs no coding agent.
 
 Status shows heartbeat, last successful poll/publication, queue/release/hold counts,
 source/model health, stop reasons and what needs attention. Use fixed errors and
@@ -465,9 +436,6 @@ use its established support destination. Verify access; retain a draft if blocke
 Submit only with authorization for the report/destination. Never automatically
 upload diagnostics or put private data in URLs.
 
-**Stage complete:** installed controls, startup, simultaneous-stop recovery,
-resource faults, safe setup rerun and isolated restore pass synthetic tests.
-
 ## 7. Verify the core installation before real use
 
 Build a labeled corpus with invented people, reserved example domains and fake
@@ -481,13 +449,13 @@ Bind evidence to installed bytes and effective configuration:
 
 | Check | Required evidence |
 | --- | --- |
-| Bootstrap | Initial inventory, verified installs, new-process launcher, actual local inference and safe rerun. Claim fresh-OS qualification only with an actual fresh/authorized clean target; simulated missing tools are a separate result. |
+| Bootstrap | Initial inventory, verified installs, new-process launcher, actual local inference and safe rerun. Qualify fresh-OS setup only on an actual fresh/authorized clean target; label simulated missing tools separately. |
 | Host/storage | Trusted artifacts, non-admin runtime, encrypted/private nonsynced state, credential retrieval under worker identity, TLS and wrong-account rejection. Traversal/uninstall tests preserve unrelated files/private data. |
 | Goal 1: intake | More than one full batch plus additional mail processed once. Polling, cursor-commit crashes, identity changes, expiry and restart neither lose mail nor mutate mailbox state. |
 | Goal 1: scrub | Actual installed inference meets preset leak/hold/usefulness/latency thresholds. Subject/body meaning and informational copies survive. Errors/unsupported/uncertain inputs never publish. |
 | Goal 2: access | Actual AI route reads a released copy; private canaries, metadata, histories, traversal/search and private services stay inaccessible. Edits/revocation invalidate affected publication. |
-| Goal 3: review | Inert preview, edit/retry/reject and stale-decision checks work. Corrected content passes all gates; no hold enters the AI destination. |
-| Goal 4: controls | Pause acknowledgement blocks new jobs/publication and survives restart. Resume preserves independent stops. Test concurrent claims, stalled workers, disk-full, model hangs and sleep/wake. |
+| Goal 3: review | Demonstrate hold, inert preview, correction, failed retry, rechecked release and rejection with invented messages. Reject stale decisions; holds and unchecked edits never enter the AI destination. |
+| Goal 4: controls | Pause acknowledgement blocks new jobs/publication and survives restart. Test simultaneous stops and recovery without clearing unrelated stops, concurrent claims, stalled workers, disk-full, model hangs and sleep/wake. |
 | Recovery | Isolated restore works without old paths. Stale snapshots/rollback cannot replay operations or revive authority. Reports remain local until authorized. |
 | Selected extensions | Complete section 9's applicable real synthetic integrations, fault, budget and authority tests. Unselected extensions need no accounts/tests. |
 
@@ -496,27 +464,26 @@ succeed. An empty workspace or a system holding everything fails even if it leak
 nothing. Report corpus size, outcomes, exception rate, usefulness, latency and
 resource use. Never lower gates to obtain a pass.
 
-Separate bugs, unverified qualifications and user-dependent blockers. Mocks do
-not establish inference, provider or installed-startup readiness. If a clean-target
-qualification is unavailable, report that limit without claiming a universal
-installer. Revisit affected checks after changes, preserving unrelated evidence.
+Separate bugs, unverified qualifications and user-dependent blockers. Mocks prove
+only what they exercise, not inference, provider or installed-startup readiness.
+Report missing clean-target qualification; never claim a universal installer.
+Recheck affected behavior after changes, preserving unrelated evidence.
 
 ## 8. Activate, demonstrate and hand over
 
-Keep real intake and AI publication off during build/tests. Reuse valid authority
-and resolve only missing source, access, privacy, startup or cost decisions.
+Keep real intake and AI publication off during build/tests. Resolve only missing
+source, access, privacy, startup or cost decisions, reusing recorded authority.
 Record an activation manifest binding installed bytes, effective configuration,
 model/prompt/policy versions, enrolled account, worker identity and exact AI
 destination/access route. Check all outstanding stops.
 
-Real processing requires recorded authority for the selected source and activation
-scope, with required privacy/organizational checks satisfied. Reuse that authority
-when already given. If live use is declined or blocked, leave the installation
-paused and perform the demonstrations with synthetic data; report live activation
-as pending, never as verified. Do not pressure the user to provide real mail.
+Real processing requires authority for the selected source/activation scope and
+satisfied privacy/organizational checks. If declined or blocked, stay paused,
+demonstrate with synthetic data and report live activation as pending. Do not
+pressure the user for real mail.
 
-When live activation is authorized, first run a small real batch locally in shadow mode, without AI access
-to those copies. Have the user inspect scrub quality/holds locally and report
+When authorized, run a small real batch in local shadow mode without AI access.
+Have the user inspect scrub quality/holds locally and report
 outcomes only. Repair failures and rerun affected checks. Then enable bounded
 publication and approved background operation. Have the user confirm a useful
 real processed copy through the chosen AI route. Keep content out of the setup
@@ -537,23 +504,19 @@ backup/restore, update/rollback/uninstall and reporting instructions. Keep exact
 verified bootstrap/resume commands, dependency/model manifests, developer source,
 tests and evidence alongside it. Daily operation should not require reading them.
 
-Report each README goal as working or blocked, its evidence and smallest remaining
-step. Distinguish installed, synthetically verified and user-confirmed live
-operation. All four core demonstrations must pass on the recipient's installation
-before calling it installed and tested. Call it live and operating only after the
-authorized real-data checks pass. A pending live activation must remain visible
-in the handover and receipt. Describe optional extensions separately: their
-absence is not a core failure, and selecting them does not waive their checks.
+Report each goal's status, evidence and smallest remaining step. Call it
+"installed and tested" only after all four demonstrations pass on the recipient's
+installation; "live and operating" requires authorized, user-confirmed real-data
+checks. Record pending activation in handover and receipt. Report selected
+extensions and their checks separately; unselected extensions are not failures.
 
 ## 9. Add extensions only when selected
 
-Keep core intake, release, isolation, review and controls identical for every
-route. Do not build a task manager, follow-up chat, cloud API, mirror or reply
-system merely because this section describes one.
+Add these features only for a stated user need, keeping all core requirements.
 
 ### Cloud work or manual chat export
 
-If requested, ask whether the user wants automatic submission/results or to move
+Ask whether the user wants automatic submission/results or to move
 approved text/results manually. Then use their known service preference or
 recommend one. Explain the proposed connection, exported data, result return and
 costs. Describe an API as a direct connection the app uses to send requests and
