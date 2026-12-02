@@ -23,13 +23,35 @@ test the application in the recipient project by following PLAYBOOK.md.
 ## Source workflow
 
 Preserve the established T3 workspace and other branches/worktrees. Use task
-branches and pull requests against main in private ZackHanson/scrubbed-workspace.
+branches and pull requests against main in ZackHanson/scrubbed-workspace.
 Never commit or push directly to main. Preserve Git history and private data.
 Resolve merge conflicts as they arise during project work, preserving intended
 changes from both sides. Verify the thread's branch matches the Git checkout
 and check PR mergeability before handing work back.
 
 ## Current work
+
+December 2: playbook version 2026-12-02.3 on `docs/playbook-setup-lessons`, based
+on `docs/playbook-concise`, applies lessons from the synthetic setup trial:
+establish test/real use early, explain Gmail enrollment and verify scope, preserve
+connection errors, explain the installed components and report capability
+milestones. All four goals and real-data activation requirements remain in place.
+Documentation only; no application or machine configuration changed.
+
+December 2: playbook version 2026-12-02.2 on `docs/playbook-concise`, branched from
+`docs/playbook-four-goals`, consolidates repeated verification summaries into
+section 7 and tightens setup, access and handover wording. Four-goal structure,
+privacy requirements and selected-extension checks are retained. Documentation
+only; no installation or activation.
+
+December 2: playbook version 2026-12-02.1 reorganizes setup around README's four
+outcomes: automatic local copies, an isolated AI-readable destination, private
+review and persistent status/pause/resume controls. App-managed cloud processing,
+mirrors and sending are selected extensions. Each outcome has observable checks;
+handover distinguishes synthetic verification from authorized live operation.
+This is a documentation revision, not an application install or activation.
+The repository is currently public; keep runtime data and private diagnostics out
+of source and reports. Earlier private-repository descriptions are historical.
 
 November 18: PR #15 merged the documentation-only project direction. README.md
 is the human entry point; PLAYBOOK.md is the complete installation contract.
