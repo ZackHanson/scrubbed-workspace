@@ -31,6 +31,10 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 3: playbook version 2026-12-03.2 makes the AI responsible for preparing,
+filing and confirming issue reports. Manual filing is a last resort when the AI
+has no available authorized submission method.
+
 December 3: playbook version 2026-12-03.1 replaces numbered goal labels with
 plain task headings and descriptive verification labels. Handover describes what
 works and what remains. Requirements and behavior are unchanged.
