@@ -31,6 +31,13 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 3: playbook version 2026-12-03.5 on `neon-draft-1` combines the setup
+decision-guidance update (previously on `docs/guide-user-decisions`), instructing
+the AI to guide the user more closely through setup decisions — explaining what
+it is about to do, why it recommends an approach, what alternatives exist, and
+confirming direction before external account/console setups (such as Google
+Cloud), major installs, model downloads or user-facing design choices.
+
 December 3: playbook version 2026-12-03.4 on `neon-draft-1` clarifies MIME part
 handling in sections 1, 3 and 7 so HTML-only mail, small decorative `cid:`
 signature images and detached cryptographic signatures do not cause mass false
