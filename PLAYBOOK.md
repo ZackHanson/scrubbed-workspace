@@ -1,6 +1,6 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-02.3**
+**Playbook version: 2026-12-03.1**
 
 Deliver the four outcomes in [README.md](README.md): inspect the recipient's
 computer, choose software, build or adapt the application, install, test and teach
@@ -10,12 +10,12 @@ or private code is needed.
 
 ## The result to deliver
 
-| README goal | Required behavior |
+| Workspace capability | Required behavior |
 | --- | --- |
-| 1. Automatic local copying and scrubbing | A background worker watches the selected source, processes bounded copies locally and leaves the mailbox unchanged. |
-| 2. An AI-readable workspace of processed copies | A separate destination exposes only checked copies. The selected AI cannot access originals or private review state. |
-| 3. Private review | The user can inspect, correct, retry or reject held messages outside the AI destination. |
-| 4. Check, pause and resume | Installed controls show health and queues, persist pauses and resume only eligible work. |
+| Automatic local copying and scrubbing | A background worker watches the selected source, processes bounded copies locally and leaves the mailbox unchanged. |
+| An AI-readable workspace of processed copies | A separate destination exposes only checked copies. The selected AI cannot access originals or private review state. |
+| Private review | The user can inspect, correct, retry or reject held messages outside the AI destination. |
+| Check, pause and resume | Installed controls show health and queues, persist pauses and resume only eligible work. |
 
 Sections 7–8 define verification and handover. The reading AI may be local or
 cloud-based. App-managed cloud APIs, result collection and reply sending are
@@ -197,7 +197,7 @@ and private profiles/state. Stub an unavailable external service at its transpor
 boundary; implement the production adapter and enrollment, then record the
 remaining integration check honestly. A message cannot select the test profile.
 
-## 3. Goal 1 — Copy and scrub email automatically on this computer
+## 3. Copy and scrub email automatically on this computer
 
 ### Keep source access and private state local
 
@@ -302,7 +302,7 @@ invalidate unpublished releases. Invalid/incomplete output creates no released
 artifact. Shadow mode records would-release/would-hold privately without exposing
 real copies to AI.
 
-## 4. Goal 2 — Give the AI access to processed copies only
+## 4. Give the AI access to processed copies only
 
 ### Deliver a concrete destination and reading method
 
@@ -357,7 +357,7 @@ settings and relevant organizational conditions. Keep credentials/destinations
 local. Local read-only use needs no paid API. Remote destinations never receive
 originals or holds.
 
-## 5. Goal 3 — Provide a separate private review place
+## 5. Provide a private place to review messages
 
 Install an easy-to-open local review interface. For each hold show the reason in
 everyday language. Let the user view the original locally, inspect/edit the
@@ -382,7 +382,7 @@ Notifications contain counts/opaque references only. Have the user inspect real
 originals here, never through setup-agent screenshots, tool results or chat.
 Request a fixed outcome such as "passed" or "still held".
 
-## 6. Goal 4 — Make checking, pausing and resuming dependable
+## 6. Make checking, pausing and resuming dependable
 
 Install a launcher with **Status**, **Pause**, **Resume** and **Stop**, plus
 equivalent commands verified from a new process. Daily use needs no coding agent.
@@ -475,11 +475,11 @@ Bind evidence to installed bytes and effective configuration:
 | --- | --- |
 | Bootstrap | Initial inventory, verified installs, new-process launcher, actual local inference and safe rerun. Qualify fresh-OS setup only on an actual fresh/authorized clean target; label simulated missing tools separately. |
 | Host/storage | Trusted artifacts, non-admin runtime, encrypted/private nonsynced state, credential retrieval under worker identity, TLS and wrong-account rejection. Traversal/uninstall tests preserve unrelated files/private data. |
-| Goal 1: intake | More than one full batch plus additional mail processed once. Polling, cursor-commit crashes, identity changes, expiry and restart neither lose mail nor mutate mailbox state. |
-| Goal 1: scrub | Actual installed inference meets preset leak/hold/usefulness/latency thresholds. Subject/body meaning and informational copies survive. Errors/unsupported/uncertain inputs never publish. |
-| Goal 2: access | Actual AI route reads a released copy; private canaries, metadata, histories, traversal/search and private services stay inaccessible. Edits/revocation invalidate affected publication. |
-| Goal 3: review | Demonstrate hold, inert preview, correction, failed retry, rechecked release and rejection with invented messages. Reject stale decisions; holds and unchecked edits never enter the AI destination. |
-| Goal 4: controls | Pause acknowledgement blocks new jobs/publication and survives restart. Test simultaneous stops and recovery without clearing unrelated stops, concurrent claims, stalled workers, disk-full, model hangs and sleep/wake. |
+| Email intake | More than one full batch plus additional mail processed once. Polling, cursor-commit crashes, identity changes, expiry and restart neither lose mail nor mutate mailbox state. |
+| Local scrubbing | Actual installed inference meets preset leak/hold/usefulness/latency thresholds. Subject/body meaning and informational copies survive. Errors/unsupported/uncertain inputs never publish. |
+| AI access | Actual AI route reads a released copy; private canaries, metadata, histories, traversal/search and private services stay inaccessible. Edits/revocation invalidate affected publication. |
+| Private review | Demonstrate hold, inert preview, correction, failed retry, rechecked release and rejection with invented messages. Reject stale decisions; holds and unchecked edits never enter the AI destination. |
+| Status and controls | Pause acknowledgement blocks new jobs/publication and survives restart. Test simultaneous stops and recovery without clearing unrelated stops, concurrent claims, stalled workers, disk-full, model hangs and sleep/wake. |
 | Recovery | Isolated restore works without old paths. Stale snapshots/rollback cannot replay operations or revive authority. Reports remain local until authorized. |
 | Selected extensions | Complete section 9's applicable real synthetic integrations, fault, budget and authority tests. Unselected extensions need no accounts/tests. |
 
@@ -532,12 +532,12 @@ backup/restore, update/rollback/uninstall and reporting instructions. Keep exact
 verified bootstrap/resume commands, dependency/model manifests, developer source,
 tests and evidence alongside it. Daily operation should not require reading them.
 
-Report each goal's status, evidence and smallest remaining step. Distinguish a
-local synthetic demo, verified source integration, verified AI reading route,
+Report what works, the supporting evidence and what remains to be done.
+Distinguish a local synthetic demo, verified source integration, verified AI reading route,
 verified startup/recovery and authorized real-data operation. A component milestone
 does not establish that the complete workspace is ready; local review alone
-leaves goal 2 unfinished. Synthetic testing may complete all four demonstrations
-without real-data activation. Call it
+does not verify that the AI can read processed copies. Synthetic testing may
+complete all four demonstrations without real-data activation. Call it
 "installed and tested" only after all four demonstrations pass on the recipient's
 installation; "live and operating" requires authorized, user-confirmed real-data
 checks. Record pending activation in handover and receipt. Report selected
