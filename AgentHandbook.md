@@ -31,6 +31,11 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 3: playbook version 2026-12-03.3 on `neon-draft-1` adds concrete,
+vendor-neutral AI isolation patterns to section 4, separates setup-agent access
+from the daily reading route, disqualifies common non-isolating shortcuts and
+requires canary checks across the reading client's full enabled toolset.
+
 December 3: playbook version 2026-12-03.2 makes the AI responsible for preparing,
 filing and confirming issue reports. Manual filing is a last resort when the AI
 has no available authorized submission method.

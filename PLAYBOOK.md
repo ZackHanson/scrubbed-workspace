@@ -1,6 +1,6 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-03.2**
+**Playbook version: 2026-12-03.3**
 
 Deliver the four outcomes in [README.md](README.md): inspect the recipient's
 computer, choose software, build or adapt the application, install, test and teach
@@ -64,9 +64,10 @@ Establish these decisions in plain language rather than an opening questionnaire
 - **Privacy rules:** what to remove, generalize, exclude or hold; languages and
   useful information to preserve. Ask for descriptions or invented scenarios,
   never private message examples in chat.
-- **AI access:** which AI the user intends to use and how it should read the
-  processed copies. Inspect actual tools and permissions before promising support.
-  Recommend an isolated reading route under section 4.
+- **AI access:** which AI the user intends to use for daily reading and how it
+  should read the processed copies. The daily reading AI does not have to be the
+  coding agent running setup. Inspect actual tools and permissions before
+  promising support, and recommend the simplest isolated route under section 4.
 - **Operation:** expected volume, acceptable delay, login versus always-on use,
   private storage, retention and recovery. Explain that an asleep or powered-off
   computer cannot keep processing.
@@ -330,27 +331,49 @@ locally. Removal cannot recall copies already read, cached or transmitted.
 
 ### Enforce the access boundary
 
-Inspect the selected AI's effective filesystem, shell, search, connector and
-network access. A folder name, separate UI tab or prompt saying "do not read
-private files" does not isolate an AI with broader tools. Use a constrained
-connector, sandbox/mount, separate OS identity or supported equivalent that gives
-the reading AI only the released destination. Block access to private reviewer
-routes, databases and local services too. Explain any required permission change
-and obtain applicable authority.
+The coding agent running setup normally has broad user privileges and is not
+expected to isolate itself in place; configure a separate, narrower reading route
+for daily use. Inspect the reading AI's full active toolset and runtime
+environment (filesystem, shell, search, connectors and network) so it can read
+only the released destination and cannot reach private state, OS credential
+stores, private reviewer routes, databases or local services.
 
-If the agent cannot be restricted, offer an isolated session or released-text
-export to a separate AI context. Obtain and test the user's choice; leave access
-blocked without an acceptable route and continue independent implementation.
-Never grant original-mail access silently or use a broadly privileged setup
-session as proof of isolation. Separate that session from private runtime content
-before real intake; use content-free diagnostics and user-local support checks.
+Recommend the simplest pattern that matches the user's chosen AI and host:
+
+1. **Released-only export to a browser chat or project:** export clean allowlisted
+   files or bundles for a web AI with no local disk or loopback access.
+2. **No-shell desktop client with a narrow read-only connector:** connect a desktop
+   client that has shell, broad filesystem and computer-use tools disabled to a
+   read-only local connector (such as a scoped MCP server or token-authenticated
+   read-only endpoint) locked to the released folder.
+3. **Container- or VM-wrapped CLI agent:** launch a CLI agent in a container or VM
+   with only the released folder mounted read-only, no home or private mounts and
+   host-loopback/gateway access blocked.
+4. **In-app tool-less session:** query released copies inside the workspace using
+   the installed local model (or an optional section 9 API) with no filesystem,
+   shell or mailbox tools.
+
+Avoid ad-hoc second-OS-user workarounds on consumer desktops; use a separate OS
+account only where the OS and reading client cleanly support it and private
+local services stay authenticated. Do not count prompt rules, folder names,
+separate UI tabs, ignore files, read-only file flags, write-only sandboxes that
+still allow host reads, or a narrow connector inside a client that still exposes
+shell, broad file or computer-use tools as isolation. Explain any required
+permission change and obtain applicable authority.
+
+Obtain and test the user's choice; leave access blocked without an acceptable
+route and continue independent implementation. Never grant original-mail access
+silently or use a broadly privileged setup session as proof of isolation.
+Separate that session from private runtime content before real intake; use
+content-free diagnostics and user-local support checks.
 
 Plant synthetic canaries in originals, candidates, holds, maps and private logs.
-With the actual reading identity/tools, prove released content is readable and
-private canaries cannot be retrieved through file access, traversal, symlinks,
-search, connector expansion or private UI routes. Inspect exported bytes for
-excluded metadata. Record permissions/results, not private content. Fail this
-stage if the AI route reaches private stores.
+Test with the actual reading client's full enabled toolset, not just a connector
+in isolation. Prove released content is readable and private canaries cannot be
+retrieved through file access, traversal, symlinks/junctions, search, other
+enabled tools, connector expansion, container host-gateway routes or private UI
+routes. Inspect exported bytes for excluded metadata. Record permissions/results,
+not private content. Fail this stage if the AI route reaches private stores.
 
 If the route uploads copies, verify current service permissions, retention/training
 settings and relevant organizational conditions. Keep credentials/destinations
@@ -497,7 +520,7 @@ Bind evidence to installed bytes and effective configuration:
 | Host/storage | Trusted artifacts, non-admin runtime, encrypted/private nonsynced state, credential retrieval under worker identity, TLS and wrong-account rejection. Traversal/uninstall tests preserve unrelated files/private data. |
 | Email intake | More than one full batch plus additional mail processed once. Polling, cursor-commit crashes, identity changes, expiry and restart neither lose mail nor mutate mailbox state. |
 | Local scrubbing | Actual installed inference meets preset leak/hold/usefulness/latency thresholds. Subject/body meaning and informational copies survive. Errors/unsupported/uncertain inputs never publish. |
-| AI access | Actual AI route reads a released copy; private canaries, metadata, histories, traversal/search and private services stay inaccessible. Edits/revocation invalidate affected publication. |
+| AI access | Actual reading client's full enabled toolset reads a released copy; private canaries, metadata, histories, traversal/search, host-gateway routes and private services stay inaccessible. Edits/revocation invalidate affected publication. |
 | Private review | Demonstrate hold, inert preview, correction, failed retry, rechecked release and rejection with invented messages. Reject stale decisions; holds and unchecked edits never enter the AI destination. |
 | Status and controls | Pause acknowledgement blocks new jobs/publication and survives restart. Test simultaneous stops and recovery without clearing unrelated stops, concurrent claims, stalled workers, disk-full, model hangs and sleep/wake. |
 | Recovery | Isolated restore works without old paths. Stale snapshots/rollback cannot replay operations or revive authority. |
