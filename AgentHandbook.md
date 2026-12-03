@@ -31,6 +31,12 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 3: playbook version 2026-12-03.4 on `neon-draft-1` clarifies MIME part
+handling in sections 1, 3 and 7 so HTML-only mail, small decorative `cid:`
+signature images and detached cryptographic signatures do not cause mass false
+holds, while real attachments, inline non-image files, pasted screenshots,
+malformed MIME and unrouted `.ics` invites still hold.
+
 December 3: playbook version 2026-12-03.3 on `neon-draft-1` adds concrete,
 vendor-neutral AI isolation patterns to section 4, separates setup-agent access
 from the daily reading route, disqualifies common non-isolating shortcuts and

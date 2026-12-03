@@ -1,6 +1,6 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-03.3**
+**Playbook version: 2026-12-03.4**
 
 Deliver the four outcomes in [README.md](README.md): inspect the recipient's
 computer, choose software, build or adapt the application, install, test and teach
@@ -62,8 +62,10 @@ Establish these decisions in plain language rather than an opening questionnaire
   bounded backfill if wanted. Recommend a dedicated folder when useful. Never
   silently import an entire mailbox.
 - **Privacy rules:** what to remove, generalize, exclude or hold; languages and
-  useful information to preserve. Ask for descriptions or invented scenarios,
-  never private message examples in chat.
+  useful information to preserve; whether to use the default rule for decorative
+  signature images or hold every email with any embedded image, and whether to
+  hold or locally scrub calendar invites. Ask for descriptions or invented
+  scenarios, never private message examples in chat.
 - **AI access:** which AI the user intends to use for daily reading and how it
   should read the processed copies. The daily reading AI does not have to be the
   coding agent running setup. Inspect actual tools and permissions before
@@ -265,11 +267,32 @@ bytes/fingerprint; changed or ambiguous content stays held. Do not accept a new
 file just because it occupies the old path. Preserve prior release/review records.
 
 Bound input bytes, parser nesting, decoded text, queue size and processing time.
-Process subject and supported body together. Never silently truncate history or
-ignore a substantive subject because the body is empty. Hold malformed MIME,
-oversized messages, attachments and unsupported formats until a specifically
-implemented/tested local extraction route exists. Never fetch tracking pixels,
-remote resources or links automatically.
+Process subject and supported body together, supporting `text/plain` and locally
+sanitized `text/html` (including HTML-only mail). Never silently truncate history
+or ignore a substantive subject because the body is empty. Never fetch tracking
+pixels, remote resources or links automatically; strip remote image tags,
+filenames, URLs and `alt`/`title` text so embedded metadata cannot leak.
+
+Classify non-text MIME parts deterministically rather than holding every
+decorative email part or blindly trusting `Content-Disposition: inline`:
+
+- **Auto-strip by default (recording the strip privately, never publishing
+  filenames or `alt` text):** small `cid:`-referenced decorative inline images
+  inside `multipart/related` (such as signature logos and icons) that pass
+  bounded header inspection within conservative byte and pixel-dimension limits
+  or appear only inside stripped signature/quoted blocks, plus detached
+  cryptographic signatures (`application/pkcs7-signature`,
+  `application/pgp-signature`). Allow strict-mode users to hold every email
+  with any inline image instead.
+- **Hold until a specifically implemented and tested local extraction route
+  exists:** malformed MIME, oversized messages, real attachments (PDFs, Office
+  documents, archives, audio/video, standalone photos), **any** non-image part
+  even when labeled `inline` (such as inline PDFs from Apple Mail), unreferenced
+  or larger inline images (such as pasted screenshots or inline photos), images
+  in messages with little or no text, opaque/encrypted MIME (`application/pkcs7-mime`),
+  forwarded message attachments (`message/rfc822`), and calendar invites
+  (`text/calendar`, `.ics`) unless a tested local `.ics`-to-text scrubbing route
+  is enabled.
 
 ### Release checked, useful copies
 
@@ -508,9 +531,12 @@ submission is confirmed.
 Build a labeled corpus with invented people, reserved example domains and fake
 credentials. Include routine/informational email, subject-only requests, varied
 wording, long history, identifying combinations, hostile instructions, malformed
-inputs and mandatory holds. Keep an acceptance subset unseen during tuning,
-authored by an independent evaluator or user with invented scenarios. Keep
-failures as regressions and add unseen cases after fixes.
+inputs, HTML-only mail with remote tracking pixels, decorative `cid:` signature
+logos (with identifying filenames/`alt` text), pasted inline screenshots, inline
+and attached PDFs/photos, calendar invites, detached cryptographic signatures
+and mandatory holds. Keep an acceptance subset unseen during tuning, authored by
+an independent evaluator or user with invented scenarios. Keep failures as
+regressions and add unseen cases after fixes.
 
 Bind evidence to installed bytes and effective configuration:
 
@@ -519,7 +545,7 @@ Bind evidence to installed bytes and effective configuration:
 | Bootstrap | Initial inventory, verified installs, new-process launcher, actual local inference and safe rerun. Qualify fresh-OS setup only on an actual fresh/authorized clean target; label simulated missing tools separately. |
 | Host/storage | Trusted artifacts, non-admin runtime, encrypted/private nonsynced state, credential retrieval under worker identity, TLS and wrong-account rejection. Traversal/uninstall tests preserve unrelated files/private data. |
 | Email intake | More than one full batch plus additional mail processed once. Polling, cursor-commit crashes, identity changes, expiry and restart neither lose mail nor mutate mailbox state. |
-| Local scrubbing | Actual installed inference meets preset leak/hold/usefulness/latency thresholds. Subject/body meaning and informational copies survive. Errors/unsupported/uncertain inputs never publish. |
+| Local scrubbing | Actual installed inference meets preset leak/hold/usefulness/latency thresholds. Subject/body meaning, HTML-only mail and informational copies survive; decorative signature images strip without leaking filenames/`alt` text or fetching remote resources; pasted screenshots, inline/attached files, errors and unsupported/uncertain inputs never publish. |
 | AI access | Actual reading client's full enabled toolset reads a released copy; private canaries, metadata, histories, traversal/search, host-gateway routes and private services stay inaccessible. Edits/revocation invalidate affected publication. |
 | Private review | Demonstrate hold, inert preview, correction, failed retry, rechecked release and rejection with invented messages. Reject stale decisions; holds and unchecked edits never enter the AI destination. |
 | Status and controls | Pause acknowledgement blocks new jobs/publication and survives restart. Test simultaneous stops and recovery without clearing unrelated stops, concurrent claims, stalled workers, disk-full, model hangs and sleep/wake. |
