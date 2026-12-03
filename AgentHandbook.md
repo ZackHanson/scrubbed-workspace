@@ -31,6 +31,10 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 3: playbook version 2026-12-03.1 replaces numbered goal labels with
+plain task headings and descriptive verification labels. Handover describes what
+works and what remains. Requirements and behavior are unchanged.
+
 December 2: playbook version 2026-12-02.3 on `docs/playbook-setup-lessons`, based
 on `docs/playbook-concise`, applies lessons from the synthetic setup trial:
 establish test/real use early, explain Gmail enrollment and verify scope, preserve
