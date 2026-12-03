@@ -31,6 +31,16 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 3: playbook version 2026-12-03.8 on `neon-draft-1` tiers requirements
+and section 7 verification into **Core requirements** (mandatory before real
+mail: privacy isolation, local scrubbing, read-only intake, private review,
+persistent pause/stop and safe issue reporting) versus **Hardening** (deferred
+by default on personal setups and required for unattended, shared,
+organizational or regulated use: dependency-advisory audits, DNS-rebinding
+tests, IMAP `UIDVALIDITY`-reset and export-rebinding drills, disk-full/model-hang
+fault injection, sleep/wake survival, isolated-root backup/stale-snapshot replay
+drills, and best-effort unseen acceptance evaluation).
+
 December 3: playbook version 2026-12-03.7 on `neon-draft-1` splits issue
 reporting in sections 6, 7 and 8 into two modes: coding-agent sessions handle
 full AI-assisted investigation, preview, authorization and authenticated

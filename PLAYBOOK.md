@@ -1,6 +1,6 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-03.7**
+**Playbook version: 2026-12-03.8**
 
 Deliver the four outcomes in [README.md](README.md): inspect the recipient's
 computer, choose software, build or adapt the application, install, test and teach
@@ -20,6 +20,16 @@ or private code is needed.
 Sections 7–8 define verification and handover. The reading AI may be local or
 cloud-based. App-managed cloud APIs, result collection and reply sending are
 optional extensions (section 9); missing API accounts must not block the core.
+
+This playbook separates **Core requirements** (required before real mail:
+privacy isolation, local scrubbing, read-only source access, private review,
+persistent pause/stop and safe issue reporting) from **Hardening** (deeper
+supply-chain, fault-injection, recovery-drill and provider edge-case checks).
+Never weaken or skip core requirements. On a fresh personal laptop, deliver and
+verify the core workspace first rather than stalling on hardening harnesses;
+apply hardening when the user wants unattended, shared, organizational or
+regulated operation, and record deferred hardening items honestly in the receipt
+and handover.
 
 Explain before real use: scrubbing cannot guarantee anonymity. Models can miss
 identifiers and identifying combinations; passing tests cannot prove future safety.
@@ -133,15 +143,16 @@ diagnostics. Record:
 - Chosen scope, permissions, optional features and unresolved decisions.
 - Installed source/build identity including modified/generated runtime bytes;
   dependency, model, prompt, policy and effective-configuration versions/digests.
-- Stage status (`pending`, `in_progress`, `passed`, `blocked`), evidence location
-  and specific next action or dependency.
+- Stage status (`pending`, `in_progress`, `passed`, `blocked`, `deferred`),
+  evidence location and specific next action or dependency.
 - Installation steps, launch commands, startup-worker identity and protected
   configuration/credential references.
 
 Keep private paths/account bindings in protected local configuration, outside
 public diagnostics and Git. Label evidence as deterministic tests, actual local
 inference, installed runtime, external synthetic integration or user-local
-observation. Mark unselected features `not_selected`, not passed.
+observation. Mark unselected features `not_selected` and deferred hardening
+checks `deferred`, not passed.
 
 Report progress, key decisions made, blockers and next steps at meaningful
 stages so the user always knows where setup stands and why. On setup pause,
@@ -172,13 +183,14 @@ installer, not a missing interpreter. Install the runtime before its environment
 and packages, then application dependencies, inference runtime and weights.
 Install Git, compilers, drivers or extra package managers only when needed.
 
-Use current official documentation and trusted sources. Verify the exact
-publisher/artifact through supported signatures or authenticated published
-digests before execution. Inspect downloaded scripts and dependency install hooks;
-never pipe remote responses into a shell. Pin dependencies, check applicable
-security advisories and retain a lock/manifest. If trust cannot be verified,
-select a verifiable alternative or record the blocker. Never disable TLS checks,
-antivirus, firewall, updates or organization controls.
+Use current official documentation and trusted sources. Verify published
+signatures or digests where provided, inspect downloaded scripts before running
+them and never pipe remote responses directly into a shell. Pin dependencies in
+a lock/manifest. If a source cannot be trusted, select a verifiable alternative
+or record the blocker. Never disable TLS checks, antivirus, firewall, updates or
+organization controls. *(Hardening: audit transitive dependency install hooks
+and run formal security-advisory checks before unattended, shared or regulated
+use.)*
 
 Prefer user-scoped installs and isolated dependencies. Run application and worker
 without administrator/root privileges. Elevate only a specific necessary step
@@ -206,23 +218,26 @@ non-executable weight formats; do not enable remote/custom model code as a
 shortcut. Inspect and obtain applicable authorization for genuinely necessary
 custom code.
 
-Run inference in-process or over an access-controlled local transport. For a
-server, bind numeric loopback, restrict/authenticate unintended clients and
-browser origins, bypass proxies and reject remote routing/redirects. Loopback
-alone is not authentication. Disable cloud fallback and verify the actual
-listener and inference route. Use that runtime's documented controls, not another
-product's environment variables. Coordinate shared-service restarts. Give the
-scrubber no shell/browser tools or mailbox/cloud credentials.
+Run inference in-process or over a local loopback transport. For a server, bind
+numeric loopback, bypass proxies, reject remote routing/redirects, disable cloud
+fallback and verify the actual listener and inference route. Use that runtime's
+documented controls, not another product's environment variables. Coordinate
+shared-service restarts. Give the scrubber no shell/browser tools or
+mailbox/cloud credentials. *(Hardening: restrict/authenticate local clients and
+browser origins where the runtime or a local proxy supports it—loopback alone is
+not authentication on shared or regulated hosts.)*
 
 Test real inference using invented messages before real intake. On the same
 labeled corpus, measure identifier misses, mandatory holds, useful meaning
-retained, schema failures, exception rate, cold/warm latency, memory and sustained
-throughput. Set thresholds before tuning: zero known identifier leaks in the
-suite, all mandatory holds caught and all designated routine examples usefully
-processed. Derive labeled release/hold/ignore cases from the recorded privacy
-rules and invented workload scenarios. Record concrete latency and exception-rate
-targets before tuning; ask only for unresolved user tradeoffs. Compare additional
-candidates as needed; a download/listing is not a quality test.
+retained, schema failures, exception rate, practical latency and memory use. Set
+thresholds before tuning: zero known identifier leaks in the suite, all
+mandatory holds caught and all designated routine examples usefully processed.
+Derive labeled release/hold/ignore cases from the recorded privacy rules and
+invented workload scenarios. Record concrete latency and exception-rate targets
+before tuning; ask only for unresolved user tradeoffs. Compare additional
+candidates as needed; a download/listing is not a quality test. *(Hardening:
+benchmark cold/warm latency and sustained throughput when high-volume or
+unattended operation is planned.)*
 Record measured selection rationale and a known-good configuration. If no local
 candidate passes, explain measured limits and keep real publication disabled.
 Never substitute cloud scrubbing or lower privacy gates. Do not invent benchmark
@@ -319,16 +334,17 @@ and separately bounded backfill. Copy without marking read, moving, deleting or
 replying. For IMAP use read-only access and BODY.PEEK; unread flags are not durable
 cursors. Use supported equivalent behavior for other providers.
 
-Persist unique source identity/discovery before advancing checkpoints. Deduplicate
-polls/retries transactionally. For IMAP bind account, mailbox, UIDVALIDITY and UID;
-reconcile UIDVALIDITY changes. Progress beyond one batch: imported items must not
-starve later messages. Preserve queues/cursors on network failure, expired
-credentials and crashes; back off with bounded retries.
-
-Missing/moved originals require identity and integrity reconciliation, never a
-guess based on sender/subject. Rebinding an export requires matching recorded
-bytes/fingerprint; changed or ambiguous content stays held. Do not accept a new
-file just because it occupies the old path. Preserve prior release/review records.
+Persist unique source identity/discovery before advancing checkpoints, and
+deduplicate polls/retries transactionally so restarts neither lose nor duplicate
+mail. For IMAP, store account, mailbox, `UIDVALIDITY` and `UID`. Progress beyond
+one batch: imported items must not starve later messages. Preserve
+queues/cursors on network failure, expired credentials and crashes; back off
+with bounded retries. Never guess missing or moved originals by sender/subject,
+and preserve prior release/review records. *(Hardening: implement and test
+automated IMAP `UIDVALIDITY`-reset reconciliation, crash-between-cursor-commit
+fault injection, and export-rebinding byte/fingerprint reconciliation—holding
+changed or ambiguous files rather than accepting a new file because it occupies
+the old path.)*
 
 Bound input bytes, parser nesting, decoded text, queue size and processing time.
 Process subject and supported body together, supporting `text/plain` and locally
@@ -479,16 +495,19 @@ AI export, search and connector route.
 
 Make previews inert: escape HTML/Markdown/scripts, disable remote loads and
 automatic links, and prevent privileged renderer bridge calls. Keep credentials
-out of page context. For local web UI require authentication, loopback binding,
-Host/origin validation, CSRF protection and authorized WebSockets where applicable.
-Test hostile content, cross-origin and DNS-rebinding attempts. Do not expose a LAN
-listener, tunnel or remote reviewer as a convenience.
+out of page context. For a local web UI, bind numeric loopback only, require
+local authentication, validate `Host`/origin headers and protect state-changing
+requests (and WebSockets where used) against CSRF. Test hostile email content in
+previews. Do not expose a LAN listener, tunnel or remote reviewer as a
+convenience. *(Hardening: run dedicated cross-origin and DNS-rebinding attack
+tests against the local web UI.)*
 
 Every correction/retry passes the full scrub, audit and release policy, without
-a "reviewed" bypass. Bind decisions to current content/policy versions;
-reject stale clicks/concurrent edits. Failed checks preserve drafts privately and
+a "reviewed" bypass. Bind decisions to current content/policy versions so stale
+edits are not silently applied. Failed checks preserve drafts privately and
 explain remaining problems. Rejection records a durable decision so polling does
-not recreate the hold.
+not recreate the hold. *(Hardening: add automated concurrent-edit and
+stale-click race tests.)*
 
 Notifications contain counts/opaque references only. Have the user inspect real
 originals here, never through setup-agent screenshots, tool results or chat.
@@ -513,8 +532,9 @@ private paths, subjects and message bodies.
 
 During a pause, new messages stay in the original source; the intake cursor does
 not advance. Resume discovers them normally. Persisted work already in the queue
-waits. Coordinate pause acknowledgement with worker claims/publication so racing
-jobs cannot start after it; test this rather than relying on polling a flag.
+waits. Coordinate pause acknowledgement with worker dispatch/publication so new
+jobs and publications cannot start after acknowledgement. *(Hardening: add
+concurrent worker-claim race tests.)*
 
 Pause cannot recall a transmitted request or stop AI reading existing copies.
 Explain this. Provide a separate tested way to disable the reading connection or
@@ -534,39 +554,34 @@ example, starting at login versus running unattended), why you recommend that
 option and how the user can stop or disable it, then confirm they want it
 enabled. Install the appropriate user-scoped startup mechanism with absolute
 paths and the intended non-admin identity, verifying credential and
-private-state access under that identity. No passwords in job arguments. Test reboot/login,
-sleep/wake and missing-model startup. Preserve pauses and pending work
-throughout.
+private-state access under that identity. No passwords in job arguments. Test
+restart/reopen and missing-model startup, preserving pauses and pending work
+throughout. *(Hardening: verify full OS reboot/login and sleep/wake survival
+where unattended operation is expected.)*
 
 Bound input/output sizes, retries, inference duration, concurrency, queues and
-cache/log retention. Apply backpressure before disk exhaustion; never silently
-evict pending work/receipts. Fault tests must keep status/stop responsive without
-killing unrelated processes or changing host security.
+cache/log retention; never silently evict pending work or receipts. *(Hardening:
+add disk-full backpressure and model-hang fault injection, keeping status/stop
+responsive without killing unrelated processes or changing host security.)*
 
 ### Provide recovery and maintenance
 
-Make setup idempotent; validate effective configuration before side effects.
-Define one precedence order and record provenance/digest privately. Reject
-incompatible overrides, wrong accounts and stale evidence while preserving prior
-configuration. Installed-byte, model, policy or destination changes invalidate
-affected checks, not unrelated progress. Preserve user pauses during repairs.
+Make setup idempotent; validate effective configuration before side effects,
+reject wrong accounts while preserving prior configuration and pauses, and
+invalidate affected checks when installed code, model, policy or destination
+changes. Provide a simple private backup/export path for transactional state,
+configuration, maps, decisions and receipts—encrypted whenever backups leave the
+local machine, use synced or external storage, or are covered by an encryption
+requirement—and note how to re-enroll credentials without casual secret exports.
 
-Back up transactional state, configuration, maps, decisions and receipts to an
-approved private destination with clear retention—encrypted whenever backups
-leave the local machine, use synced or external storage, or are covered by an
-encryption requirement. Source backup is separate
-from private recovery. Arrange secure key recovery or reenrollment without casual
-secret exports. Restore into an isolated root with intake/publication/external
-submissions disabled and no startup worker. Test opening a synthetic hold,
-retrieving its original and resuming pending work without the old runtime directory.
-Validate every restored path/source binding.
-
-An old snapshot can predate pauses, revoked policy or external operations.
-Reconcile newer surviving records/provider history before deliberate reactivation.
-Unresolved gaps stay held; never replay an old outbox or revive approvals
-automatically. Before updates pause dispatch, back up, test migrations and keep
-a compatible rollback. Model/prompt/policy changes need reevaluation; rollback
-must not repeat completed operations.
+**Hardening (deferred on personal laptops until needed for unattended,
+long-running or regulated use):** define formal configuration
+precedence/provenance checks, test isolated-root restore without the old runtime
+directory (with intake, publication, external submissions and startup workers
+disabled, verifying restored holds and source bindings), reconcile stale
+snapshots against newer surviving records/provider history so old outboxes or
+approvals never replay automatically, and rehearse update migrations and
+compatible rollbacks before upgrades.
 
 ### Report problems during setup and daily use
 
@@ -607,40 +622,62 @@ upload diagnostics or put private data in URLs.
 
 ## 7. Verify the core installation before real use
 
-Build a labeled corpus with invented people, reserved example domains and fake
-credentials. Include routine/informational email, subject-only requests, varied
-wording, long history, identifying combinations, hostile instructions, malformed
-inputs, HTML-only mail with remote tracking pixels, decorative `cid:` signature
-logos (with identifying filenames/`alt` text), pasted inline screenshots, inline
-and attached PDFs/photos, calendar invites, detached cryptographic signatures
-and mandatory holds. Keep an acceptance subset unseen during tuning, authored by
-an independent evaluator or user with invented scenarios. Keep failures as
-regressions and add unseen cases after fixes.
+Build a labeled synthetic corpus with invented people, reserved example domains
+and fake credentials. Include routine/informational email, subject-only
+requests, varied wording, long history, identifying combinations, hostile
+instructions, malformed inputs, HTML-only mail with remote tracking pixels,
+decorative `cid:` signature logos (with identifying filenames/`alt` text),
+pasted inline screenshots, inline and attached PDFs/photos, calendar invites,
+detached cryptographic signatures and mandatory holds. Invite the user to
+describe a few invented scenarios if they have specific edge cases, and keep
+failures as regression tests. *(Best-effort / hardening: when an independent
+evaluator or user can supply a separate unseen acceptance subset, hold it back
+from tuning to measure generalization.)*
 
-Bind evidence to installed bytes and effective configuration:
+Bind evidence to installed bytes and effective configuration.
+
+### Required checks before real use (Core)
+
+Every check below is mandatory before activating real mail. Never weaken, fake
+or skip these gates:
 
 | Check | Required evidence |
 | --- | --- |
-| Bootstrap | Initial inventory, verified installs, new-process launcher, actual local inference and safe rerun. Qualify fresh-OS setup only on an actual fresh/authorized clean target; label simulated missing tools separately. |
-| Host/storage | Trusted artifacts, non-admin runtime, isolated private nonsynced state with user-only permissions (plus verified at-rest encryption where required, or recorded offline-risk disclosure on personal devices), credential retrieval under worker identity, TLS and wrong-account rejection. Traversal/uninstall tests preserve unrelated files/private data. |
-| Email intake | More than one full batch plus additional mail processed once. Polling, cursor-commit crashes, identity changes, expiry and restart neither lose mail nor mutate mailbox state. |
-| Local scrubbing | Actual installed inference meets preset leak/hold/usefulness/latency thresholds. Subject/body meaning, HTML-only mail and informational copies survive; decorative signature images strip without leaking filenames/`alt` text or fetching remote resources; pasted screenshots, inline/attached files, errors and unsupported/uncertain inputs never publish. |
-| AI access | Actual reading client's full enabled toolset reads a released copy; private canaries, metadata, histories, traversal/search, host-gateway routes and private services stay inaccessible. Edits/revocation invalidate affected publication. |
-| Private review | Demonstrate hold, inert preview, correction, failed retry, rechecked release and rejection with invented messages. Reject stale decisions; holds and unchecked edits never enter the AI destination. |
-| Status and controls | Pause acknowledgement blocks new jobs/publication and survives restart. Test simultaneous stops and recovery without clearing unrelated stops, concurrent claims, stalled workers, disk-full, model hangs and sleep/wake. |
-| Recovery | Isolated restore works without old paths. Stale snapshots/rollback cannot replay operations or revive authority. |
+| Bootstrap & host isolation | Initial inventory, verified installs from official sources, new-process launcher, safe rerun, non-admin runtime, isolated private nonsynced state with user-only permissions (plus verified at-rest encryption where required, or recorded offline-risk disclosure on personal devices), OS credential-store retrieval under worker identity, TLS and wrong-account rejection. Uninstall/cleanup preserves unrelated files and private state. |
+| Email intake | More than one batch plus additional mail copied read-only without mutating mailbox state, deduplicated across retries and restart without losing mail, with explicit missing-folder and enrollment-error handling. |
+| Local scrubbing | Actual installed inference meets preset zero-known-leak, mandatory-hold, usefulness and acceptable-latency checks on the synthetic corpus. Subject/body meaning, HTML-only mail and informational copies survive; decorative signature images strip without leaking filenames/`alt` text or fetching remote resources; pasted screenshots, inline/attached files, errors and unsupported/uncertain inputs hold and never publish. |
+| AI access boundary | Actual reading client's full enabled toolset reads a released copy; private canaries, excluded metadata, histories, traversal/search, host-gateway routes and private services stay inaccessible. Edits and revocation invalidate affected publication. |
+| Private review | Demonstrate hold, inert preview (escaped hostile HTML/scripts, no remote loads), correction, failed retry, rechecked release without bypass and durable rejection with invented messages. Holds and unchecked edits never enter the AI destination. |
+| Status and controls | Verified **Status**, **Pause**, **Resume** and **Stop** from a new process. Pause blocks new intake and publication and survives restart/reopen; privacy or model failures stop publication without clearing unrelated stops. |
 | Issue reporting | Verify both modes with invented data: (1) in the installed app, **Report a problem** deterministically generates and saves a safe, content-free local draft and destination without a coding agent, scrubber tools, credentials or network uploads; (2) in a coding-agent flow with a substitute submission tool, the agent previews a safe draft, submits it after authorization and returns the confirmed issue link, while blocked submissions keep the draft and offer manual submission only after available authorized AI options are ruled out. |
 | Selected extensions | Complete section 9's applicable real synthetic integrations, fault, budget and authority tests. Unselected extensions need no accounts/tests. |
+
+### Hardening checks (deferred by default on personal setups)
+
+Do not block a fresh personal setup on these items. Complete them after the core
+workspace works when wanted, or require applicable items before real use on
+unattended, shared, organizational or regulated hosts. Record each item honestly
+as `passed` or `deferred` in the setup receipt and handover—never fake a pass:
+
+| Check | Hardening evidence |
+| --- | --- |
+| Supply-chain & local-service hardening | Transitive install-hook review, formal dependency-advisory audits, local inference client/origin auth (where supported), and cross-origin / DNS-rebinding attack tests against a local web UI. |
+| Intake & provider edge cases | Automated IMAP `UIDVALIDITY`-reset reconciliation, crash-between-cursor-commit fault injection, and export-rebinding byte/fingerprint reconciliation. |
+| Fault injection & lifecycle survival | Disk-full backpressure simulation, model-hang timeouts, concurrent worker-claim and stale-click race tests, full OS reboot/login and sleep/wake survival tests, and sustained-throughput benchmarking. |
+| Recovery & rollback drills | Isolated-root backup restore without old runtime paths, stale-snapshot / outbox-replay reconciliation, and migration/rollback rehearsal. |
+| Unseen acceptance evaluation *(best-effort)* | Evaluate against a separate unseen acceptance subset authored by an independent evaluator or user when available. |
+| Clean-target bootstrap qualification | Qualify fresh-OS setup on an actual clean target before claiming broader installer readiness; label simulated missing tools separately. |
 
 Require positive traffic: a useful automatic release and actual AI read must
 succeed. An empty workspace or a system holding everything fails even if it leaks
 nothing. Report corpus size, outcomes, exception rate, usefulness, latency and
-resource use. Never lower gates to obtain a pass.
+resource use. Never lower core gates to obtain a pass.
 
-Separate bugs, unverified qualifications and user-dependent blockers. Mocks prove
-only what they exercise, not inference, provider or installed-startup readiness.
-Report missing clean-target qualification; never claim a universal installer.
-Recheck affected behavior after changes, preserving unrelated evidence.
+Separate bugs, deferred hardening checks, unverified qualifications and
+user-dependent blockers. Mocks prove only what they exercise, not inference,
+provider or installed-startup readiness. Report missing clean-target
+qualification; never claim a universal installer. Recheck affected behavior
+after changes, preserving unrelated evidence.
 
 ## 8. Activate, demonstrate and hand over
 
@@ -693,6 +730,11 @@ complete all four demonstrations without real-data activation. Call it
 installation; "live and operating" requires authorized, user-confirmed real-data
 checks. Record pending activation in handover and receipt. Report selected
 extensions and their checks separately; unselected extensions are not failures.
+Also report which section 7 hardening checks were completed versus intentionally
+deferred for a personal setup; deferred hardening checks do not block a personal
+"installed and tested" or "live and operating" workspace, but applicable
+hardening must be completed before relying on unattended, shared or regulated
+operation.
 
 ## 9. Add extensions only when selected
 
