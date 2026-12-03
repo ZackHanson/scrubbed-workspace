@@ -1,6 +1,6 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-03.5**
+**Playbook version: 2026-12-03.6**
 
 Deliver the four outcomes in [README.md](README.md): inspect the recipient's
 computer, choose software, build or adapt the application, install, test and teach
@@ -102,13 +102,20 @@ as an opening questionnaire:
   private storage, retention and recovery. Explain that an asleep or powered-off
   computer cannot keep processing.
 
-For organizational or regulated material, establish the user's authority and
-applicable storage, external-processing and retention requirements. Setup consent
-does not replace those requirements. Keep affected real-data features blocked
-when required approval or protection is unresolved.
-Continue the synthetic demonstration while those real-use requirements are
-unresolved. Verify the required storage protections; do not turn one particular
-OS encryption feature into an extra prerequisite without an applicable requirement.
+Keep raw email private from the AI primarily through folder and access
+isolation (dedicated user-only, nonsynced private directories outside
+AI-accessible paths, enforced reading boundaries under section 4, TLS in
+transit and OS credential-store secrets) rather than full-disk encryption. For
+organizational or regulated material, establish the user's authority and
+applicable storage (including any at-rest encryption rule), external-processing
+and retention requirements. Setup consent does not replace those requirements.
+Keep affected real-data features blocked when required approval or protection
+is unresolved, and continue the synthetic demonstration meanwhile. For personal
+use with no external encryption policy, do not require an OS disk-encryption
+feature (such as BitLocker) or add extra encryption software as a setup
+prerequisite; note whether OS disk encryption is active, briefly disclose the
+remaining offline/physical-access risk if the drive is unencrypted and let the
+user decide whether to proceed.
 
 ### Keep one resume record
 
@@ -285,17 +292,25 @@ for enrollment, stable IDs and cursors. Endpoints/proxies come from approved
 configuration, never email/model text. Reject invalid TLS and redirects that
 could forward credentials to unexpected origins.
 
-Put private databases, source references, candidates, review drafts, maps and
-backups outside source, AI-accessible paths and sync roots. Verify actual
-encryption and user-only permissions, including temporary files, journals/WAL,
-indexes, crash dumps and backup staging. Block real intake if required protection
-is absent. Disable content tracing, analytics, debug body dumps and automatic
-crash uploads. Protect released data too; it can still be sensitive.
+Keep private data isolated by location and permissions: put private databases,
+source references, candidates, review drafts, maps and backup staging in
+dedicated user-only directories outside source folders, AI-accessible paths and
+cloud-sync roots. Verify user-only permissions and path isolation across
+temporary files, journals/WAL, indexes, crash dumps and backup staging. Verify
+at-rest encryption only where an organizational/regulated requirement or user
+choice calls for it; on a personal computer without OS disk encryption,
+disclose the offline/physical-access risk instead of blocking real intake or
+adding custom encryption software. Block real intake if required isolation,
+permissions or applicable encryption protection is absent. Disable content
+tracing, analytics, debug body dumps and automatic crash uploads. Protect
+released data too; it can still be sensitive.
 
-Avoid caching originals when stable retrievable references suffice. A necessary
-cache needs encrypted retention and missing-source behavior. Keep credentials
-out of renderer/inference processes. Explain that these controls cannot protect
-against a compromised OS or equally privileged local malware.
+Avoid caching originals when stable retrievable references suffice. Keep any
+necessary cache inside the isolated private state with bounded retention,
+missing-source behavior and at-rest encryption when required. Keep credentials
+in the platform credential store and out of renderer/inference processes.
+Explain that these controls cannot protect against a compromised OS or equally
+privileged local malware.
 
 ### Make intake durable and read-only
 
@@ -518,8 +533,8 @@ Before installing a background startup mechanism, explain how it will run (for
 example, starting at login versus running unattended), why you recommend that
 option and how the user can stop or disable it, then confirm they want it
 enabled. Install the appropriate user-scoped startup mechanism with absolute
-paths and the intended non-admin identity, verifying credential/encrypted-state
-access under that identity. No passwords in job arguments. Test reboot/login,
+paths and the intended non-admin identity, verifying credential and
+private-state access under that identity. No passwords in job arguments. Test reboot/login,
 sleep/wake and missing-model startup. Preserve pauses and pending work
 throughout.
 
@@ -537,7 +552,9 @@ configuration. Installed-byte, model, policy or destination changes invalidate
 affected checks, not unrelated progress. Preserve user pauses during repairs.
 
 Back up transactional state, configuration, maps, decisions and receipts to an
-approved encrypted destination with clear retention. Source backup is separate
+approved private destination with clear retention—encrypted whenever backups
+leave the local machine, use synced or external storage, or are covered by an
+encryption requirement. Source backup is separate
 from private recovery. Arrange secure key recovery or reenrollment without casual
 secret exports. Restore into an isolated root with intake/publication/external
 submissions disabled and no startup worker. Test opening a synthetic hold,
@@ -597,7 +614,7 @@ Bind evidence to installed bytes and effective configuration:
 | Check | Required evidence |
 | --- | --- |
 | Bootstrap | Initial inventory, verified installs, new-process launcher, actual local inference and safe rerun. Qualify fresh-OS setup only on an actual fresh/authorized clean target; label simulated missing tools separately. |
-| Host/storage | Trusted artifacts, non-admin runtime, encrypted/private nonsynced state, credential retrieval under worker identity, TLS and wrong-account rejection. Traversal/uninstall tests preserve unrelated files/private data. |
+| Host/storage | Trusted artifacts, non-admin runtime, isolated private nonsynced state with user-only permissions (plus verified at-rest encryption where required, or recorded offline-risk disclosure on personal devices), credential retrieval under worker identity, TLS and wrong-account rejection. Traversal/uninstall tests preserve unrelated files/private data. |
 | Email intake | More than one full batch plus additional mail processed once. Polling, cursor-commit crashes, identity changes, expiry and restart neither lose mail nor mutate mailbox state. |
 | Local scrubbing | Actual installed inference meets preset leak/hold/usefulness/latency thresholds. Subject/body meaning, HTML-only mail and informational copies survive; decorative signature images strip without leaking filenames/`alt` text or fetching remote resources; pasted screenshots, inline/attached files, errors and unsupported/uncertain inputs never publish. |
 | AI access | Actual reading client's full enabled toolset reads a released copy; private canaries, metadata, histories, traversal/search, host-gateway routes and private services stay inaccessible. Edits/revocation invalidate affected publication. |

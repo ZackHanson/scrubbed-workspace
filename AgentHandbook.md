@@ -31,6 +31,14 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 3: playbook version 2026-12-03.6 on `neon-draft-1` aligns sections 1,
+3, 6 and 7 around folder and access isolation (user-only, nonsynced private
+directories outside AI-accessible paths, TLS and OS credential-store secrets)
+as the core local privacy control, making at-rest encryption required only when
+organizational/regulated rules, user choice or off-machine/external backups
+call for it instead of blocking personal laptops or prompting extra encryption
+software.
+
 December 3: playbook version 2026-12-03.5 on `neon-draft-1` combines the setup
 decision-guidance update (previously on `docs/guide-user-decisions`), instructing
 the AI to guide the user more closely through setup decisions — explaining what
