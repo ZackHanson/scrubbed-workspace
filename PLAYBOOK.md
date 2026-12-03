@@ -1,6 +1,6 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-03.6**
+**Playbook version: 2026-12-03.7**
 
 Deliver the four outcomes in [README.md](README.md): inspect the recipient's
 computer, choose software, build or adapt the application, install, test and teach
@@ -568,34 +568,42 @@ automatically. Before updates pause dispatch, back up, test migrations and keep
 a compatible rollback. Model/prompt/policy changes need reevaluation; rollback
 must not repeat completed operations.
 
-### Have the AI handle issue reports
+### Report problems during setup and daily use
 
-Handle issue reporting during setup and ongoing use. Make **Report a problem**
-start an AI-assisted report. Handle setup failures directly before the workspace
-can launch. The AI investigates with invented data, prepares the title and body,
-and finds the right destination. Send playbook problems to
+Split issue reporting cleanly between coding-agent sessions and standalone daily
+use so daily operation still needs no coding agent and neither the local
+scrubbing model nor the isolated reading AI ever receives shell/CLI tools or
+issue-tracker credentials. Route playbook problems to
 https://github.com/ZackHanson/scrubbed-workspace/issues and implementation
 problems to the implementation's established support destination.
 
-Use invented reproduction data, broad OS/architecture, public versions and
-fixed error categories only. Omit messages, candidates, account IDs, personal
-paths, credentials, raw logs/configuration and private screenshots. Search
-existing issues using safe terms, then show the exact draft and destination in
-a local preview. Reuse valid authorization covering the report and destination
-or ask the user to authorize submission.
+Every draft—whether prepared by a coding agent or by the app—uses invented
+reproduction data, broad OS/architecture, public versions and fixed error
+categories only. Omit messages, candidates, account IDs, personal paths,
+credentials, raw logs/configuration and private screenshots. Never automatically
+upload diagnostics or put private data in URLs.
 
-The AI verifies access and files the issue or updates a matching issue through
-an authenticated tool, such as a connector or CLI. Confirm the result and give the
-user the issue link. If the result is uncertain, check the destination before
-retrying to avoid duplicate posts. Never automatically upload diagnostics or
-put private data in URLs.
-
-If submission is blocked, keep the draft locally, explain the blocker and try
-other available authorized submission methods. Manual submission is the last
-resort. Offer it only if the AI cannot submit after checking those options and
-the user still wants to file the report. Give the user the exact destination
-and the ready-to-paste title and body. Keep the report marked as a draft until
-submission is confirmed.
+- **During setup or an agent-assisted support session:** the coding agent
+  handles reporting directly, including setup failures before the workspace can
+  launch. It investigates with invented data, searches existing issues using
+  safe terms, prepares the title and body, and shows the exact draft and
+  destination in a local preview. It reuses valid authorization covering the
+  report and destination or asks the user to authorize submission, then verifies
+  access and files the issue or updates a matching issue through an
+  authenticated tool (such as a connector or CLI). Confirm the result and give
+  the user the issue link; if the result is uncertain, check the destination
+  before retrying to avoid duplicate posts. If submission is blocked, keep the
+  draft locally, explain the blocker and try other available authorized
+  submission methods; offer manual submission only as a last resort after ruling
+  out available authorized AI options, giving the exact destination and
+  ready-to-paste title and body while keeping the report marked as a draft until
+  submission is confirmed.
+- **During ongoing daily use (inside the installed app):** **Report a problem**
+  runs deterministically with plain app code—no coding agent, scrubber tools,
+  issue-tracker credentials or automatic network calls. It generates, previews
+  and saves a safe local draft with the right destination and ready-to-paste
+  title and body so the user can either hand that safe draft to a coding agent
+  for AI-assisted filing or submit it directly at the listed destination.
 
 ## 7. Verify the core installation before real use
 
@@ -621,7 +629,7 @@ Bind evidence to installed bytes and effective configuration:
 | Private review | Demonstrate hold, inert preview, correction, failed retry, rechecked release and rejection with invented messages. Reject stale decisions; holds and unchecked edits never enter the AI destination. |
 | Status and controls | Pause acknowledgement blocks new jobs/publication and survives restart. Test simultaneous stops and recovery without clearing unrelated stops, concurrent claims, stalled workers, disk-full, model hangs and sleep/wake. |
 | Recovery | Isolated restore works without old paths. Stale snapshots/rollback cannot replay operations or revive authority. |
-| Issue reporting | With invented data and a substitute submission tool, verify that the AI previews a safe draft, submits it after authorization and returns the confirmed issue link. Verify that blocked submissions keep the draft and offer manual submission only after available authorized AI options are ruled out. |
+| Issue reporting | Verify both modes with invented data: (1) in the installed app, **Report a problem** deterministically generates and saves a safe, content-free local draft and destination without a coding agent, scrubber tools, credentials or network uploads; (2) in a coding-agent flow with a substitute submission tool, the agent previews a safe draft, submits it after authorization and returns the confirmed issue link, while blocked submissions keep the draft and offer manual submission only after available authorized AI options are ruled out. |
 | Selected extensions | Complete section 9's applicable real synthetic integrations, fault, budget and authority tests. Unselected extensions need no accounts/tests. |
 
 Require positive traffic: a useful automatic release and actual AI read must
@@ -669,8 +677,9 @@ each relevant application rather than assuming a provider console is the workspa
 Leave a short local user runbook with installed launchers/commands, selected
 source scope, AI reading method, review steps, pause semantics, stop reasons and
 repair paths. Include startup/sleep behavior, privacy limits, retention,
-backup/restore, update/rollback/uninstall and how to ask the AI to report a
-problem. Keep exact verified bootstrap/resume commands, dependency/model manifests,
+backup/restore, update/rollback/uninstall and how to report a problem (using
+the app's **Report a problem** draft or asking a coding agent to file it). Keep
+exact verified bootstrap/resume commands, dependency/model manifests,
 developer source, tests and evidence alongside it. Daily operation should not
 require reading them.
 

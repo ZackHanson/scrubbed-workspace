@@ -31,6 +31,14 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 3: playbook version 2026-12-03.7 on `neon-draft-1` splits issue
+reporting in sections 6, 7 and 8 into two modes: coding-agent sessions handle
+full AI-assisted investigation, preview, authorization and authenticated
+submission (with manual paste as a last resort), while the installed app's
+**Report a problem** action deterministically builds a safe local draft and
+destination without requiring a coding agent or giving the local scrubber or
+reading AI tools or credentials.
+
 December 3: playbook version 2026-12-03.6 on `neon-draft-1` aligns sections 1,
 3, 6 and 7 around folder and access isolation (user-only, nonsynced private
 directories outside AI-accessible paths, TLS and OS credential-store secrets)
