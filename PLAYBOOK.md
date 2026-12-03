@@ -1,6 +1,6 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-03.2**
+**Playbook version: 2026-12-03.3**
 
 Deliver the four outcomes in [README.md](README.md): inspect the recipient's
 computer, choose software, build or adapt the application, install, test and teach
@@ -37,6 +37,8 @@ Adapt this opening to the actual setup state:
 >
 > I'll inspect your computer, install what's needed, build and test the workspace,
 > and demonstrate how to use it. You don't need to prepare the software first.
+> Before each major step, I'll explain what I'm about to do, why I'm recommending
+> that approach and what options you have, so you stay in control of the direction.
 > Keep email, passwords and sign-in codes out of this chat; I'll guide you through
 > secure local sign-in. I'll explain any specific step needing administrator
 > approval. Keep your computer's security protections enabled. You can pause
@@ -47,12 +49,38 @@ with that access and open this playbook there. A chat-only session cannot claim
 to have installed or verified the system. Never request blanket elevated access
 or remote-access changes as a setup shortcut.
 
-Inspect first, reuse recorded answers/permissions and make routine technical
-choices. Ask only for relevant missing decisions, explaining the effect and
-recommending an option. Give manual steps one at a time with an expected result;
-wait before dependent work and continue independent implementation meanwhile.
+### Explain decisions and keep the user in control
 
-Establish these decisions in plain language rather than an opening questionnaire:
+Guide the user actively throughout setup instead of working silently or jumping
+straight into unfamiliar technical steps. Before starting a major stage,
+external account setup, large download or user-facing design choice, briefly
+explain in plain language:
+
+- **What you are about to do** and how it fits into the overall workspace.
+- **Why you are taking this approach** — the reasoning behind your recommendation
+  in everyday terms.
+- **What alternatives exist** and their practical tradeoffs (such as security,
+  setup effort, speed or convenience), when more than one viable path exists.
+- **What will change or be needed**, including external consoles, accounts,
+  downloads, permissions or costs.
+
+Pause for the user to confirm or steer the direction before starting external
+account or console setups (such as Google Cloud, OAuth apps or API accounts),
+installing major software or models, or locking in choices that affect how the
+user will interact with the workspace. Invite questions and let the user pick a
+simpler or different path when they prefer.
+
+Inspect first and reuse recorded answers/permissions so you do not burden the
+user with unnecessary questions or an opening questionnaire. Keep routine
+internal coding details out of the user's way, but briefly explain meaningful
+decisions and what changed as you reach each milestone. For every manual step,
+explain why that step is needed before giving the instruction, give one concrete
+action at a time with what to expect and how to check that it worked, and wait
+for confirmation before dependent work. If you continue safe independent work
+while waiting, tell the user what you are doing and why.
+
+Establish these decisions in plain language as they become relevant rather than
+as an opening questionnaire:
 
 - **Test or real use:** establish early whether this setup will use only invented
   messages or activate real-data processing. A production-like test keeps the
@@ -105,7 +133,8 @@ public diagnostics and Git. Label evidence as deterministic tests, actual local
 inference, installed runtime, external synthetic integration or user-local
 observation. Mark unselected features `not_selected`, not passed.
 
-Report progress, blockers and next steps at meaningful stages. On setup pause,
+Report progress, key decisions made, blockers and next steps at meaningful
+stages so the user always knows where setup stands and why. On setup pause,
 stop changes/new jobs, preserve work, record the resume point and wait. Continue
 independent code/tests with synthetic substitutes for unavailable components;
 placeholders that always report "blocked" remain unfinished.
@@ -123,7 +152,10 @@ Choose a small, maintained stack suited to the host, with transactional state,
 an installed launcher and a local reviewer; no specific technology is required.
 Separate intake, scrubbing, release policy, private storage, published-copy
 storage, worker controls and UI responsibilities. Add external transports only
-for the selected route.
+for the selected route. After inspecting the host, share a brief plain-language
+summary of what you found, the software stack and interface style you recommend,
+and why it fits this computer; confirm the user is comfortable with that
+direction before installing major runtimes or building out the application.
 
 Resolve dependencies in order. Bootstrap with an available OS shell or native
 installer, not a missing interpreter. Install the runtime before its environment
@@ -154,10 +186,15 @@ interrupted downloads/installations safely.
 
 Shortlist a few feasible local runtime/model combinations using current official
 OS/acceleration support, licenses and resource requirements. Allow headroom for
-the OS, UI, context cache and other applications. Verify complete weights with
-pinned artifact identity and quantization. Prefer non-executable weight formats;
-do not enable remote/custom model code as a shortcut. Inspect and obtain
-applicable authorization for genuinely necessary custom code.
+the OS, UI, context cache and other applications. Before installing the runtime
+or downloading large model weights, explain in plain language why you
+shortlisted those candidates, what the chosen local model does on the computer
+and any practical tradeoffs (such as download size, memory use, speed or
+scrubbing accuracy) so the user can approve or adjust the choice. Verify
+complete weights with pinned artifact identity and quantization. Prefer
+non-executable weight formats; do not enable remote/custom model code as a
+shortcut. Inspect and obtain applicable authorization for genuinely necessary
+custom code.
 
 Run inference in-process or over an access-controlled local transport. For a
 server, bind numeric loopback, restrict/authenticate unintended clients and
@@ -201,15 +238,27 @@ remaining integration check honestly. A message cannot select the test profile.
 
 ### Keep source access and private state local
 
-Before enrollment, explain what each connection does: the email provider supplies
-source messages, the local runtime/model scrubs them, and the chosen AI reads only
-released copies. Prefer supported narrow OAuth access over broader credentials.
-For Gmail desktop OAuth, follow the current
-[official setup guidance](https://developers.google.com/workspace/gmail/api/quickstart/python):
-reuse an approved registration or guide project/API, consent and Desktop app
-client setup as needed. Explain that this Google Cloud registration identifies
-the local app for Gmail sign-in; it does not host the workspace or supply the
-scrubbing model. Keep downloaded client configuration in protected local state.
+Never dive straight into an email provider's developer console or sign-in setup.
+Before starting enrollment, explain in plain language what this stage does and
+how the pieces fit together: the email provider supplies source messages, the
+local runtime/model scrubs them on this computer, and the chosen AI reads only
+released copies. Explain the practical connection options for the user's email
+provider and the reasoning behind your recommendation — preferring narrow
+read-only OAuth access over broader credentials, while noting supported
+alternatives (such as an app password where allowed, or starting with a local
+synthetic test first) and their tradeoffs in security and setup effort. Confirm
+which route the user wants before opening external account tools.
+
+For Gmail desktop OAuth, before asking the user to open Google Cloud, explain
+why Google Cloud is involved at all: Google requires registering a personal
+Desktop app there simply to identify the local app for narrow read-only Gmail
+sign-in; it does not host the workspace, store mail or supply the scrubbing
+model. Outline the few steps involved and confirm the user wants to continue,
+then follow the current
+[official setup guidance](https://developers.google.com/workspace/gmail/api/quickstart/python)
+one step at a time, explaining the purpose of each step (reusing an approved
+registration or setting up the project/API, consent screen and Desktop app
+client) as you go. Keep downloaded client configuration in protected local state.
 
 Enroll the selected account through supported system-browser/device sign-in or
 secure local credential entry. Use established authentication libraries, narrowest
@@ -306,8 +355,10 @@ real copies to AI.
 
 ### Deliver a concrete destination and reading method
 
-Choose a local read-only folder, narrow authenticated read service or another
-supported destination the user's AI can actually read. Provide its exact local
+Explain the practical ways the user's AI can read processed copies (such as a
+local read-only folder, a narrow authenticated read service or an isolated
+export), why you recommend one route for safety and ease of use, and confirm the
+user's preference before building it. Provide its exact local
 location/connection and a tested instruction for reading it. A private review UI
 or database alone is not an AI-readable workspace. A second mailbox alone does
 not prove safe AI access.
@@ -417,11 +468,14 @@ reevaluation; affected existing copies follow section 4's withdrawal procedure.
 
 Use transactional states/version checks, lease/heartbeat and atomic queue claims.
 Recover abandoned jobs without losing decisions. Prevent overlapping workers.
-Install the appropriate user-scoped startup mechanism with absolute paths and
-the intended non-admin identity. Choose login versus unattended start deliberately;
-verify credential/encrypted-state access under that identity. No passwords in job
-arguments. Test reboot/login, sleep/wake and missing-model startup. Preserve pauses
-and pending work throughout.
+Before installing a background startup mechanism, explain how it will run (for
+example, starting at login versus running unattended), why you recommend that
+option and how the user can stop or disable it, then confirm they want it
+enabled. Install the appropriate user-scoped startup mechanism with absolute
+paths and the intended non-admin identity, verifying credential/encrypted-state
+access under that identity. No passwords in job arguments. Test reboot/login,
+sleep/wake and missing-model startup. Preserve pauses and pending work
+throughout.
 
 Bound input/output sizes, retries, inference duration, concurrency, queues and
 cache/log retention. Apply backpressure before disk exhaustion; never silently

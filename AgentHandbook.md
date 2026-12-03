@@ -31,6 +31,12 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 3: playbook version 2026-12-03.3 instructs the AI to guide the user
+more closely through setup decisions — explaining what it is about to do, why
+it recommends an approach, what alternatives exist, and confirming direction
+before external account/console setups (such as Google Cloud), major installs,
+model downloads or user-facing design choices.
+
 December 3: playbook version 2026-12-03.2 makes the AI responsible for preparing,
 filing and confirming issue reports. Manual filing is a last resort when the AI
 has no available authorized submission method.
