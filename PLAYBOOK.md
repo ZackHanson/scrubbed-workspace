@@ -1,6 +1,6 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-03.2**
+**Playbook version: 2026-12-04.1**
 
 Deliver the four outcomes in [README.md](README.md): inspect the recipient's
 computer, choose software, build or adapt the application, install, test and teach
@@ -451,12 +451,12 @@ automatically. Before updates pause dispatch, back up, test migrations and keep
 a compatible rollback. Model/prompt/policy changes need reevaluation; rollback
 must not repeat completed operations.
 
-### Have the AI handle issue reports
+### Handle issue reports
 
-Handle issue reporting during setup and ongoing use. Make **Report a problem**
-start an AI-assisted report. Handle setup failures directly before the workspace
-can launch. The AI investigates with invented data, prepares the title and body,
-and finds the right destination. Send playbook problems to
+Handle issue reporting during setup and ongoing use. Handle setup failures
+directly before the workspace can launch, and make **Report a problem** start
+an assisted report flow you can handle. Investigate with invented data, prepare
+the title and body, and find the right destination. Send playbook problems to
 https://github.com/ZackHanson/scrubbed-workspace/issues and implementation
 problems to the implementation's established support destination.
 
@@ -467,17 +467,17 @@ existing issues using safe terms, then show the exact draft and destination in
 a local preview. Reuse valid authorization covering the report and destination
 or ask the user to authorize submission.
 
-The AI verifies access and files the issue or updates a matching issue through
-an authenticated tool, such as a connector or CLI. Confirm the result and give the
+Verify access and file the issue or update a matching issue through an
+authenticated tool, such as a connector or CLI. Confirm the result and give the
 user the issue link. If the result is uncertain, check the destination before
 retrying to avoid duplicate posts. Never automatically upload diagnostics or
 put private data in URLs.
 
 If submission is blocked, keep the draft locally, explain the blocker and try
 other available authorized submission methods. Manual submission is the last
-resort. Offer it only if the AI cannot submit after checking those options and
-the user still wants to file the report. Give the user the exact destination
-and the ready-to-paste title and body. Keep the report marked as a draft until
+resort. Offer it only if you cannot submit after checking those options and the
+user still wants to file the report. Give the user the exact destination and
+the ready-to-paste title and body. Keep the report marked as a draft until
 submission is confirmed.
 
 ## 7. Verify the core installation before real use
@@ -501,7 +501,7 @@ Bind evidence to installed bytes and effective configuration:
 | Private review | Demonstrate hold, inert preview, correction, failed retry, rechecked release and rejection with invented messages. Reject stale decisions; holds and unchecked edits never enter the AI destination. |
 | Status and controls | Pause acknowledgement blocks new jobs/publication and survives restart. Test simultaneous stops and recovery without clearing unrelated stops, concurrent claims, stalled workers, disk-full, model hangs and sleep/wake. |
 | Recovery | Isolated restore works without old paths. Stale snapshots/rollback cannot replay operations or revive authority. |
-| Issue reporting | With invented data and a substitute submission tool, verify that the AI previews a safe draft, submits it after authorization and returns the confirmed issue link. Verify that blocked submissions keep the draft and offer manual submission only after available authorized AI options are ruled out. |
+| Issue reporting | With invented data and a substitute submission tool, verify that you preview a safe draft, submit it after authorization and return the confirmed issue link. Verify that blocked submissions keep the draft and offer manual submission only after your available authorized submission options are ruled out. |
 | Selected extensions | Complete section 9's applicable real synthetic integrations, fault, budget and authority tests. Unselected extensions need no accounts/tests. |
 
 Require positive traffic: a useful automatic release and actual AI read must
@@ -549,10 +549,10 @@ each relevant application rather than assuming a provider console is the workspa
 Leave a short local user runbook with installed launchers/commands, selected
 source scope, AI reading method, review steps, pause semantics, stop reasons and
 repair paths. Include startup/sleep behavior, privacy limits, retention,
-backup/restore, update/rollback/uninstall and how to ask the AI to report a
-problem. Keep exact verified bootstrap/resume commands, dependency/model manifests,
-developer source, tests and evidence alongside it. Daily operation should not
-require reading them.
+backup/restore, update/rollback/uninstall and how to start a problem report or
+ask a coding agent to file one. Keep exact verified bootstrap/resume commands,
+dependency/model manifests, developer source, tests and evidence alongside it.
+Daily operation should not require reading them.
 
 Report what works, the supporting evidence and what remains to be done.
 Distinguish a local synthetic demo, verified source integration, verified AI reading route,
