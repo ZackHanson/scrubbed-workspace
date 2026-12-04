@@ -24,10 +24,13 @@ test the application in the recipient project by following PLAYBOOK.md.
 
 Preserve the established T3 workspace and other branches/worktrees. Use task
 branches and pull requests against main in ZackHanson/scrubbed-workspace.
-Never commit or push directly to main. Preserve Git history and private data.
-Resolve merge conflicts as they arise during project work, preserving intended
-changes from both sides. Verify the thread's branch matches the Git checkout
-and check PR mergeability before handing work back.
+Never commit or push directly to main. Push committed task-branch changes
+straight to GitHub (`ZackHanson/scrubbed-workspace`) and confirm the remote
+commit SHA before handing work back (use `gh` HTTPS credentials if SSH host
+verification is unavailable). Preserve Git history and private data. Resolve
+merge conflicts as they arise during project work, preserving intended changes
+from both sides. Verify the thread's branch matches the Git checkout and check
+PR mergeability before handing work back.
 
 ## Current work
 
