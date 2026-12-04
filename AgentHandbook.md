@@ -34,6 +34,16 @@ PR mergeability before handing work back.
 
 ## Current work
 
+December 4: playbook version 2026-12-04.4 on `neon-draft-1` drops the
+self-mocking coding-agent submission-tool harness from section 7's Core table
+(keeping the check that the scrubber, reading AI and installed app receive no
+host tools, tracker credentials or automatic diagnostic uploads), pulls fast
+deterministic unit tests (`Host`/`Origin` and CSRF rejection, stale
+version-token rejection on private review edits, and IMAP `UIDVALIDITY`-change
+handling when IMAP is selected) back into Core while keeping heavy environment
+and fault-injection drills in Hardening, trims repeated prose across
+`PLAYBOOK.md`, and capitalizes item 1 in `README.md`.
+
 December 4: playbook version 2026-12-04.3 on `neon-draft-1` merges
 `docs/issue-reporting-direct-voice` (`068197e`) into `neon-draft-1`, combining
 direct imperative/second-person issue-reporting voice and UTF-8 en/em dash
