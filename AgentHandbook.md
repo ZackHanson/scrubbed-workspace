@@ -31,6 +31,20 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 4: playbook version 2026-12-04.1 on `neon-draft-1` resolves internal
+contradictions, trims repeated boilerplate and replaces vague or misleading
+jargon across `PLAYBOOK.md` (and aligns `.github/ISSUE_TEMPLATE/problem_report.md`):
+reconciles container-wrapped reading CLI tools with section 6's host-tool/credential
+ban, fixes section 4's "Keep credentials/destinations local" upload contradiction,
+places activation manifests in protected private state rather than the content-free
+receipt, makes background-startup installation conditional on user confirmation,
+reconciles minimal raw-original caching with local review, clarifies section 4
+one-way browser export vs section 9 app-managed cloud round-trips, scopes canary
+checks to the chosen reading route, aligns `.ics` handling and reply-sending
+stale-backup replay with section 7, merges duplicate Gmail OAuth confirmation,
+clarifies non-destructive cleanup/uninstall testing and replaces confusing phrases
+such as "fixed errors", "applicable", "bounded copies" and "positive traffic".
+
 December 3: playbook version 2026-12-03.8 on `neon-draft-1` tiers requirements
 and section 7 verification into **Core requirements** (mandatory before real
 mail: privacy isolation, local scrubbing, read-only intake, private review,

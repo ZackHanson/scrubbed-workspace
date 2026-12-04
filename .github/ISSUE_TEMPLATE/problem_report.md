@@ -5,7 +5,7 @@ title: ""
 ---
 
 Use made-up examples and safe diagnostics only. Do not include private email,
-scrub candidates, credentials, account IDs, personal paths, private endpoints,
+proposed scrubbed copies, credentials, account IDs, personal paths, private endpoints,
 raw configuration, databases, full logs or screenshots of real messages.
 Private issues are still external disclosures. Review the report before submitting.
 
@@ -17,7 +17,7 @@ Private issues are still external disclosures. Review the report before submitti
 
 **Expected behavior:**
 
-**Actual behavior:** fixed error category or safe description
+**Actual behavior:** predefined error category or safe description
 
 **Steps to reproduce:** made-up inputs only
 
