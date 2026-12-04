@@ -4,7 +4,7 @@ Scrubbed Workspace helps you use AI in collaboration with sensitive emails.
 This guide (README) is for **You**, and the [PLAYBOOK](PLAYBOOK.md) is for the AI agent.
 
 ## What you'll have:
-1. emails automatically being copied and scrubbed locally.
+1. Emails automatically being copied and scrubbed locally.
 2. A workspace your AI can read from that contains only processed email copies.
 3. A private place to review messages that the system isn't confident in.
 4. A way to check, pause, and resume the workspace.
