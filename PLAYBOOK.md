@@ -1,6 +1,6 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-04.2**
+**Playbook version: 2026-12-04.3**
 
 Deliver the four outcomes in [README.md](README.md): inspect the recipient's
 computer, choose software, build or adapt the application, install, test and
@@ -17,7 +17,7 @@ no access to the author's machine or private code is needed.
 | Private review | The user can inspect, correct, retry or reject held messages outside the AI destination. |
 | Check, pause and resume | Installed controls show health and queues, persist pauses and resume only eligible work. |
 
-Sections 7â€“8 define verification and handover. The reading AI may be local or
+Sections 7–8 define verification and handover. The reading AI may be local or
 cloud-based. App-managed cloud APIs, result collection and reply sending are
 optional extensions (section 9); missing API accounts must not block the core.
 
@@ -208,7 +208,7 @@ listener and inference route using that runtime's documented controls (not
 another product's environment variables). Coordinate shared-service restarts.
 Give the scrubber no shell/browser tools or mailbox/cloud credentials.
 *(Hardening: authenticate local clients and restrict browser origins where
-supportedâ€”loopback alone is not authentication on shared or regulated hosts.)*
+supported—loopback alone is not authentication on shared or regulated hosts.)*
 
 Test real local inference on invented messages before real intake. On a labeled
 corpus derived from the recorded privacy rules and invented scenarios, measure
@@ -225,7 +225,7 @@ substitute cloud scrubbing, lower privacy gates or invent benchmark results.
 
 ### Build order: smallest complete route first
 
-Once key section 3â€“4 choices are confirmed, build a minimal vertical slice with
+Once key section 3–4 choices are confirmed, build a minimal vertical slice with
 synthetic input before expanding UI polish so one invented email passes
 end-to-end through:
 
@@ -249,7 +249,7 @@ switch the app into test mode.
 Never jump straight into an email provider's developer console or sign-in flow.
 Before enrollment, explain how the pieces connect (the email provider supplies
 source messages, the local model scrubs them on this computer and the chosen AI
-reads only released copies) and outline the provider's connection optionsâ€”
+reads only released copies) and outline the provider's connection options—
 preferring narrow read-only OAuth over broader credentials, while noting
 supported alternatives (such as an app password where allowed, or starting with
 a local synthetic test) and their tradeoffs.
@@ -566,22 +566,21 @@ Make setup safe to rerun; validate configuration before side effects, reject
 wrong accounts while preserving prior config and pauses, and invalidate affected
 checks when installed code, model, policy or destination changes. Provide a
 simple private backup/export path for transactional state, configuration,
-private identity maps, decisions and receiptsâ€”encrypted whenever backups leave
+private identity maps, decisions and receipts—encrypted whenever backups leave
 the machine, use synced or external storage, or fall under an encryption
-policyâ€”and explain how to re-enroll credentials without casual secret exports.
+policy—and explain how to re-enroll credentials without casual secret exports.
 *(Hardening: see section 7's Recovery & rollback drills for config
 precedence/provenance, isolated-root restore, stale-snapshot/outbox-replay
 reconciliation and update/rollback rehearsal.)*
 
-### Report playbook and workspace problems through the coding agent
+### Report playbook and workspace problems
 
-Keep issue reporting in coding-agent sessions whenever possible. Do not build a
-separate manual **Report a problem** UI into the installed app, and never give
-the local scrubbing model, the isolated reading AI or the installed app host
-shell access, host tools or issue-tracker credentials. Daily operation still
-needs no coding agent; when a problem comes up later, the user can open a
-coding-agent session in the project folder so the AI can investigate and report
-it.
+Handle issue reporting yourself in coding-agent sessions whenever possible. Do
+not build a separate manual **Report a problem** UI into the installed app, and
+never give the local scrubbing model, the isolated reading AI or the installed
+app host shell access, host tools or issue-tracker credentials. Daily operation
+still needs no coding agent; when a problem comes up later, the user can open a
+coding-agent session in the project folder so you can investigate and report it.
 
 Prioritize issues that help improve this playbook:
 
@@ -604,8 +603,8 @@ messages, proposed scrubbed copies, account IDs, personal paths, credentials,
 private endpoints, raw logs/configuration and private screenshots. Never
 automatically upload diagnostics or put private data in URLs.
 
-Handle the full reporting flow directly in the coding-agent session, including
-setup failures before the app can launch:
+Handle the full reporting flow directly, including setup failures before the app
+can launch:
 
 1. Investigate with invented data (and content-free diagnostics only once real
    intake has started) and search existing issues with safe terms.
@@ -614,13 +613,13 @@ setup failures before the app can launch:
 3. Reuse valid authorization covering the report and destination or ask the user
    to authorize submission, then file or update a matching issue through an
    authenticated tool (such as a connector or CLI) and return the confirmed
-   link, checking the destination before retrying an uncertain result to avoid
+   link—checking the destination before retrying an uncertain result to avoid
    duplicates.
 4. If submission is blocked, keep the draft locally, explain the blocker and try
-   other available authorized AI submission methods. Offer manual paste (exact
+   other available authorized submission methods. Offer manual paste (exact
    destination plus ready-to-paste title and body, kept marked as a draft until
-   confirmed) only as a last resort when no authorized AI submission method is
-   available and the user still wants to file it.
+   confirmed) only as a last resort if you cannot submit after checking
+   available authorized options and the user still wants to file it.
 
 ## 7. Verify the core installation before real use
 
@@ -648,7 +647,7 @@ or skip these gates:
 | AI access boundary | For the chosen reading route, verify exposed/exported bytes contain no canaries or excluded metadata; for local clients, connectors or containers, verify the reading client's full enabled toolset reads a released copy while private canaries, histories, traversal/search, host-gateway routes and private services stay inaccessible. Edits and revocation invalidate affected publication. |
 | Private review | Demonstrate hold, inert preview (escaped hostile HTML/scripts, no remote loads), correction, failed retry, rechecked release without bypass and durable rejection with invented messages. Holds and unchecked edits never enter the AI destination. |
 | Status and controls | Verified **Status**, **Pause**, **Resume** and **Stop** from a new process. Pause blocks new intake and publication and survives restart/reopen; privacy or model failures stop publication without clearing unrelated stops. |
-| Issue reporting | In a coding-agent flow with invented data and a substitute submission tool, verify that the agent prepares a safe, content-free draft (targeting playbook issues first, or app issues when relevant), previews it locally, submits only after authorization and returns the confirmed link, while blocked submissions keep the draft locally and offer manual paste only after available authorized AI options are ruled out. Confirm the local scrubber, reading AI and installed app receive no host tools or issue-tracker credentials. |
+| Issue reporting | In your own reporting flow with invented data and a substitute submission tool, verify that you prepare a safe, content-free draft (targeting playbook issues first, or app issues when relevant), preview it locally, submit only after authorization and return the confirmed link, while blocked submissions keep the draft locally and offer manual paste only after your available authorized submission options are ruled out. Confirm the local scrubber, reading AI and installed app receive no host tools or issue-tracker credentials. |
 | Selected extensions | Complete verification tests for each selected section 9 extension. Unselected extensions need no accounts or tests. |
 
 ### Hardening checks (deferred by default on personal setups)
@@ -657,7 +656,7 @@ Do not block a fresh personal setup on these items (except where noted for a
 selected section 9 extension). Complete them after the core workspace works when
 wanted, or require relevant items before real use on unattended, shared,
 organizational or regulated hosts. Record each item as `passed` or `deferred` in
-the setup receipt and handoverâ€”never fake a pass:
+the setup receipt and handover—never fake a pass:
 
 | Check | Hardening evidence |
 | --- | --- |
@@ -725,7 +724,7 @@ evidence alongside it; daily use should not require reading them.
 
 Report what works, its evidence and what remains. Distinguish a synthetic demo,
 verified source integration, verified AI reading route, verified
-startup/recovery and authorized real-data operationâ€”passing one component check
+startup/recovery and authorized real-data operation—passing one component check
 does not prove the whole workspace works. Call it `"installed and tested"` only
 after all four demonstrations pass on the recipient's installation (synthetic
 data suffices); `"live and operating"` requires authorized, user-confirmed

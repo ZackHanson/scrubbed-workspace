@@ -31,6 +31,14 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 4: playbook version 2026-12-04.3 on `neon-draft-1` merges
+`docs/issue-reporting-direct-voice` (`068197e`) into `neon-draft-1`, combining
+direct imperative/second-person issue-reporting voice and UTF-8 en/em dash
+repairs across `PLAYBOOK.md` with AI-handled coding-agent issue reporting
+focused primarily on playbook feedback (no standalone in-app **Report a
+problem** UI; workspace app issues secondary; manual paste only as a last
+resort) and the aligned `.github/ISSUE_TEMPLATE/problem_report.md`.
+
 December 4: playbook version 2026-12-04.2 on `neon-draft-1` makes issue
 reporting AI-handled in coding-agent sessions whenever possible (removing the
 standalone in-app **Report a problem** UI requirement while keeping manual paste
