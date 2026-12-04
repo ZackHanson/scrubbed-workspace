@@ -31,6 +31,14 @@ and check PR mergeability before handing work back.
 
 ## Current work
 
+December 4: playbook version 2026-12-04.2 on `neon-draft-1` makes issue
+reporting AI-handled in coding-agent sessions whenever possible (removing the
+standalone in-app **Report a problem** UI requirement while keeping manual paste
+only as a last resort when no authorized AI submission method is available) and
+focuses reporting primarily on problems AIs encounter while using `PLAYBOOK.md`
+so the playbook can be improved, with workspace app issues as secondary; aligns
+`.github/ISSUE_TEMPLATE/problem_report.md` accordingly.
+
 December 4: playbook version 2026-12-04.1 on `neon-draft-1` resolves internal
 contradictions, trims repeated boilerplate and replaces vague or misleading
 jargon across `PLAYBOOK.md` (and aligns `.github/ISSUE_TEMPLATE/problem_report.md`):
