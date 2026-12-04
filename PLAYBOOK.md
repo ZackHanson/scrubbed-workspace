@@ -1,6 +1,6 @@
 # Set up a Scrubbed Workspace
 
-**Playbook version: 2026-12-04.4**
+**Playbook version: 2026-12-04.5**
 
 Deliver the four outcomes in [README.md](README.md): inspect the computer,
 choose software, build or adapt the app, install, test and teach its use. This
@@ -23,14 +23,15 @@ accounts must not block the core.
 
 **Core vs. Hardening:** Section 7 separates mandatory **Core requirements**
 (never weakened or skipped before real mail) from **Hardening** (deeper
-supply-chain, fault-injection, ops-survival and recovery drills). On a fresh
-personal laptop, deliver and verify Core first; require relevant Hardening for
-unattended, shared, organizational or regulated use, and record deferred items
-honestly in the receipt and handover.
+supply-chain, fault-injection, ops-survival and recovery drills). On a
+single-user computer, deliver and verify Core first—even for sensitive or
+patient-related email; only add Hardening checks if the user asks for them or
+states they are needed for unattended, shared or organization-managed use, and
+record deferred items honestly in the receipt and handover.
 
-Explain before real use: scrubbing cannot guarantee anonymity. Models can miss
-identifiers and identifying combinations; passing tests cannot prove future
-safety.
+Briefly note before real use that scrubbing cannot guarantee 100% anonymity:
+models can miss identifiers or identifying combinations, and passing tests
+cannot prove future safety.
 
 ## 1. Lead setup and preserve progress
 
@@ -38,41 +39,56 @@ safety.
 
 Adapt this opening to the current setup state:
 
-> I'll set up automatic copies of the email you choose, remove sensitive details
-> on your computer, and put only checked copies where your AI can read them.
-> Anything uncertain will stay in a separate private review area. You'll have
-> simple controls to check progress, pause and resume.
+> I'll build a workspace on your computer that copies the emails you choose,
+> scrubs sensitive details locally, puts clean copies where your AI can read
+> them, and holds anything uncertain in a private review spot—with simple pause
+> and resume controls.
 >
-> I'll inspect your computer, install what's needed, build and test the workspace,
-> and demonstrate how to use it. You don't need to prepare the software first.
-> Before each major step, I'll explain what I'm about to do, why I'm recommending
-> that approach and what options you have, so you stay in control of the direction.
-> Keep email, passwords and sign-in codes out of this chat; I'll guide you through
-> secure local sign-in. I'll explain any specific step needing administrator
-> approval. Keep your computer's security protections enabled. You can pause
-> setup at any time.
+> You don't need to install anything first. I'll handle the technical setup behind
+> the scenes and check in briefly on the big decisions so you can steer without
+> managing every detail. Keep real emails, passwords and sign-in codes out of
+> this chat, keep your computer's security protections on, and let me know
+> anytime if you want to pause.
 
 If you lack local file editing and execution, help the user obtain a coding
 agent that has it and open this playbook there. A chat-only session cannot claim
 to have installed or verified the system. Never request blanket elevated access
 or remote-access changes as a shortcut.
 
-### Explain decisions and keep the user in control
+### Keep replies short, plain and focused on big decisions
 
-Use plain language. Before any major stage, external console/account setup
-(Google Cloud, OAuth, APIs), large install or model download, startup job or
-user-facing design choice, briefly explain **what** you plan to do, **why** you
-recommend it, **alternatives and tradeoffs** (security, effort, speed,
-convenience) and **what changes or is needed** (accounts, downloads,
-permissions, costs), then pause for the user to confirm or steer.
+Keep chat messages short and scannable—aim for a few short sentences or 3–5
+brief bullets per turn, never walls of text. Use everyday language and leave
+behind-the-scenes engineering details (programming stack, libraries, database
+schemas, OAuth/MIME/quantization jargon, long test tables) out of chat unless
+the user asks. Save technical specs, receipts and detailed metrics in local
+files and let the user know they can ask for details anytime.
 
+Strike a clear balance so the user can steer direction without managing every
+detail:
+
+- **Handle quietly yourself:** programming language, framework and database
+  choices, code layout, routine installs, internal parser/MIME defaults, test
+  design and minor technical tradeoffs. Pick solid defaults and keep moving.
+- **Check in briefly on big decisions:** what emails to include (test vs. real,
+  account/folder, what sensitive details to scrub or keep), how their daily AI
+  will read processed copies and how they will open the workspace, plus visible
+  or consequential actions (external account/console setup such as Google Cloud,
+  large downloads, paid APIs/costs, administrator approval prompts, automatic
+  startup at sign-in or turning on real-email processing).
+
+When presenting a big decision, lead with **one recommended default in 1–2
+plain sentences**, mention **at most one or two meaningful alternatives** only
+when there is a real user-facing tradeoff (effort, convenience, speed, disk
+space or cost), note anything the user will need to do (sign-in, big download,
+admin click, cost), and ask if they want to go with that or steer differently.
 Inspect first and reuse recorded answers instead of opening with a
-questionnaire. Keep routine coding details out of the user's way and summarize
-key milestones. For manual steps, explain why the step is needed, give one
-action at a time with what to expect and how to verify it, and wait before
-dependent work (tell the user if you continue unrelated local work meanwhile).
+questionnaire. Summarize progress in a couple of lines. For manual steps, give
+one concrete action at a time with a one-line reason and how to verify it, then
+wait before dependent work (note briefly if you continue unrelated local work
+meanwhile).
 
-Establish these decisions as they become relevant:
+Establish these decisions as they become relevant (not all at once):
 
 - **Test or real use:** decide early whether to stay on invented test messages
   (dedicated test source, never importing real mail) or activate real mail.
@@ -80,28 +96,32 @@ Establish these decisions as they become relevant:
   backfill. Recommend a dedicated folder when useful; never silently import a
   whole mailbox.
 - **Privacy rules:** what to remove, generalize, exclude or hold; languages and
-  details to keep; auto-strip small decorative signature images (default) vs.
-  hold any email with an embedded image; hold calendar invites (default) vs.
-  enable a tested local `.ics`-to-text route. Ask for descriptions or invented
-  scenarios, never real emails in chat.
+  details to keep. Use sensible defaults automatically (auto-strip small
+  decorative signature images; hold calendar invites) without quizzing the user
+  on MIME details unless they ask for stricter image handling or calendar
+  support. Ask for descriptions or invented scenarios, never real emails in
+  chat.
 - **AI access:** which AI will read processed copies daily (need not be the
-  setup agent). Inspect its tools/permissions before promising support and
-  recommend the simplest isolated route under section 4.
-- **Operation:** volume, acceptable delay, login vs. always-on use, private
-  storage, retention and recovery. Note a sleeping or powered-off computer
-  cannot keep processing.
+  setup agent). Inspect its tools/permissions behind the scenes and recommend
+  the simplest isolated route under section 4 in plain language.
+- **Operation:** rough email volume, login auto-start vs. manual launch and
+  whether they need backups. Note briefly that a sleeping or powered-off
+  computer cannot keep processing.
 
 **Local privacy and encryption policy:** Folder and access isolation (user-only,
-nonsynced private directories outside AI-accessible paths, section 4 boundaries,
-TLS and OS credential-store secrets) is the primary local control, not full-disk
-encryption. For organizational or regulated data, confirm user authority plus
-required storage (including at-rest encryption), external-processing and
-retention rules—setup consent does not replace them; keep affected real-data
-features blocked while unresolved and continue the synthetic demo meanwhile. For
-personal use with no external encryption rule, do not require OS disk encryption
-(such as BitLocker) or extra encryption software; note whether OS disk
-encryption is active, disclose offline/physical-access risk if unencrypted and
-let the user decide whether to proceed.
+nonsynced private folders outside AI-accessible paths, section 4 boundaries,
+TLS, OS credential-store secrets and minimal retention of raw copies) is the
+primary local control—not extra file or disk encryption. Even for sensitive or
+patient-related email, treat extra local file or disk encryption (such as
+encrypted databases, encryption tools or enabling BitLocker/FileVault) as
+**optional**: mention it briefly once as an option (and note once if OS disk
+encryption appears off), **assuming the user is unlikely to want it**. Do not
+push for file encryption, bring it up repeatedly, or block setup or real intake
+over it unless the user explicitly chooses it or tells you their organization
+requires it. If the user mentions specific workplace or regulated rules (such
+as approved providers, retention or required encryption), follow the rules they
+state and note briefly that local setup does not replace organizational
+policies.
 
 ### Keep one resume record
 
@@ -140,8 +160,10 @@ Pick a small, maintained stack suited to the host with transactional state, an
 installed launcher and a local reviewer (no specific language/framework
 required). Separate intake, scrubbing, release policy, private storage,
 published-copy storage, worker controls and UI, adding external transports only
-for the selected route. Confirm your recommended stack and UI before major
-installs or building.
+for the selected route. Choose the programming stack and internal architecture
+yourself without asking the user to approve technical choices; check in briefly
+only on the user-facing experience (for example, recommending a desktop window
+vs. a local browser page) or before a large install or admin prompt.
 
 Install dependencies in order (OS shell/installer → runtime → environment → app
 deps → inference runtime → weights), adding Git, compilers, drivers or package
@@ -150,7 +172,8 @@ signatures/digests, inspect scripts before running, never pipe remote responses
 into a shell and pin dependencies in a lockfile/manifest. If trust cannot be
 verified, choose an alternative or record a blocker. Never disable TLS checks,
 antivirus, firewall, updates or org controls. *(Hardening: audit transitive
-install hooks and security advisories for unattended, shared or regulated use.)*
+install hooks and security advisories for unattended, shared or
+organization-managed use.)*
 
 Prefer user-scoped installs and isolated dependencies. Run app and worker
 without admin/root privileges, elevating only a specific necessary step with
@@ -164,19 +187,22 @@ downloads safely.
 
 ### Choose and verify local scrubbing
 
-Shortlist feasible local runtime/model options using current OS/acceleration
-support, licenses and resource headroom (OS, UI, context cache, other apps).
-Confirm the shortlist and tradeoffs (size, memory, speed, quality) before large
-downloads. Verify complete weights with pinned digests/versions and known
-quantization; prefer non-executable formats and never enable remote/custom model
-code without inspection and approval.
+Shortlist feasible local runtime/model options internally using current
+OS/acceleration support, licenses and resource headroom (OS, UI, context cache,
+other apps). Before a large download, recommend your single best-fit option in
+1–2 plain sentences (rough download size and expected speed, without
+quantization or runtime jargon unless asked), note at most one alternative if
+there is a real tradeoff (such as smaller/faster vs. more thorough), and confirm
+before downloading. Verify complete weights with pinned digests/versions and
+known quantization; prefer non-executable formats and never enable remote/custom
+model code without inspection and approval.
 
 Run inference in-process or over numeric loopback. For a local server, bypass
 proxies, reject remote routing/redirects, disable cloud fallback and verify the
 listener/route via that runtime's documented controls. Coordinate shared-service
 restarts. Give the scrubber no shell/browser tools or mailbox/cloud credentials.
 *(Hardening: authenticate local clients and restrict browser origins where
-supported on shared or regulated hosts.)*
+supported on shared or organization-managed hosts.)*
 
 Test real local inference on invented messages before real intake. On a labeled
 corpus from recorded privacy rules and invented scenarios, measure identifier
@@ -187,8 +213,9 @@ usefully processed; ask the user only for unresolved tradeoffs. Compare
 candidates if needed—downloading or listing a model is not a quality test.
 *(Hardening: benchmark cold/warm latency and sustained throughput for
 high-volume or unattended use.)* Record measured rationale and known-good
-config. If no candidate passes, report measured limits and keep real publication
-off. Never substitute cloud scrubbing, lower privacy gates or invent results.
+config in the receipt and share only a short plain-language summary in chat. If
+no candidate passes, report measured limits and keep real publication off. Never
+substitute cloud scrubbing, lower privacy gates or invent results.
 
 ### Build order: smallest complete route first
 
@@ -212,16 +239,16 @@ check pending. Incoming email can never switch the app into test mode.
 ### Keep source access and private state local
 
 Never jump straight into a provider console or sign-in flow. Before enrollment,
-explain how the pieces connect (provider supplies mail, local model scrubs it,
-AI reads only released copies) and outline options—preferring narrow read-only
-OAuth while noting alternatives (such as an app password where allowed, or
-starting with local synthetic tests).
+recommend the best connection option in 2–4 plain sentences (avoiding OAuth,
+PKCE and IMAP jargon in chat)—preferring narrow read-only sign-in while briefly
+noting a simpler alternative when relevant (such as an app password where
+allowed, or starting with local test messages).
 
-For Gmail desktop OAuth, explain why Google Cloud is needed while confirming the
-route: registering a personal Desktop app there only identifies the local app
-for narrow read-only Gmail sign-in; it does not host the workspace, store mail
-or run the scrubbing model. Confirm once before opening external tools, then
-follow the current
+For Gmail desktop OAuth, briefly explain why Google Cloud is involved while
+confirming the route: registering a personal desktop app there only lets your
+computer sign in read-only to Gmail; Google Cloud does not host the workspace,
+store mail or run the scrubbing model. Confirm once before opening external
+tools, then follow the current
 [official setup guidance](https://developers.google.com/workspace/gmail/api/quickstart/python)
 one step at a time (reusing an approved registration or creating the
 project/API, consent screen and Desktop app client) and store downloaded client
@@ -248,11 +275,12 @@ reusing its cursor. Check official provider guidance for stable IDs and cursors.
 Enforce section 1's folder/access isolation across private databases, source
 references, proposed copies, review drafts, identity maps, temp files,
 journals/WAL, indexes, crash dumps and backup staging—user-only directories
-outside source folders, AI-accessible paths and cloud-sync roots. Verify at-rest
-encryption where required (or record section 1's offline-risk disclosure on
-unencrypted personal drives), blocking real intake if required protection is
-absent. Disable content tracing, analytics, debug body dumps and automatic crash
-uploads; protect released copies too.
+outside source folders, AI-accessible paths and cloud-sync roots. Verify local
+file or disk encryption only if the user opted into it or stated an
+organizational rule requires it (otherwise just note once if OS disk encryption
+appears off without pushing extra encryption or blocking intake). Disable
+content tracing, analytics, debug body dumps and automatic crash uploads;
+protect released copies too.
 
 Keep raw original storage minimal: hold a size- and retention-limited copy in
 isolated private state while queued or held for review, and avoid long-term
@@ -335,11 +363,12 @@ exposing real copies to AI.
 
 ### Deliver a working destination and reading method
 
-Explain how the user's AI can read processed copies (local read-only folder,
-narrow authenticated read service or isolated export), recommend one and confirm
-before building. Provide its exact local location/connection and a tested
-reading instruction. A private review UI, database or second mailbox alone does
-not prove safe AI access.
+Recommend the simplest safe way for the user's AI to read processed copies in
+plain language (avoiding jargon such as MCP, loopback endpoints or containers
+unless asked), note at most one alternative if relevant, and confirm before
+building. Provide its exact local location/connection and a tested reading
+instruction. A private review UI, database or second mailbox alone does not
+prove safe AI access.
 
 Publish via a schema allowlist: generalized subject/body, fresh random opaque
 copy ID and only separately justified non-identifying fields. Exclude original
@@ -476,14 +505,14 @@ reevaluation, withdrawing affected copies per section 4.
 
 Use transactional states/version checks, lease/heartbeat and atomic queue
 claims; recover abandoned jobs without losing decisions and prevent overlapping
-workers. Before enabling a background startup job, explain how it runs (login
-vs. unattended), why you recommend it and how to disable it, then confirm. If
-enabled, install a user-scoped startup job with verified absolute paths and the
-non-admin identity (no passwords in args), verifying credential and
-private-state access under that identity; otherwise verify manual restart/reopen
-via the launcher. Test restart/reopen and missing-model startup preserving
-pauses and pending work *(Hardening: OS reboot/login and sleep/wake survival for
-unattended use)*.
+workers. Before enabling automatic startup, briefly ask whether the user wants
+the workspace to start automatically at sign-in (and note how to turn it off),
+then confirm. If enabled, install a user-scoped startup job with verified
+absolute paths and the non-admin identity (no passwords in args), verifying
+credential and private-state access under that identity; otherwise verify manual
+restart/reopen via the launcher. Test restart/reopen and missing-model startup
+preserving pauses and pending work *(Hardening: OS reboot/login and sleep/wake
+survival for unattended use)*.
 
 Cap output sizes, retries, inference duration, concurrency, queue sizes and
 cache/log retention; never silently evict pending work or receipts *(Hardening:
@@ -496,10 +525,11 @@ Make setup safe to rerun: validate config before side effects, reject wrong
 accounts while preserving config/pauses and invalidate affected checks when
 code, model, policy or destination changes. Provide a simple private
 backup/export path for transactional state, config, identity maps, decisions and
-receipts—encrypted whenever backups leave the machine, use synced/external
-storage or fall under an encryption policy—and explain credential re-enrollment
-without casual secret exports. *(Hardening: section 7 Recovery & rollback
-drills.)*
+receipts, and explain credential re-enrollment without casual secret exports.
+Offer backup encryption as an option—and recommend it if backups leave the
+machine, use synced/external storage or fall under a stated organizational
+rule—without pushing extra encryption tooling for ordinary local files.
+*(Hardening: section 7 Recovery & rollback drills.)*
 
 ### Report playbook and workspace problems
 
@@ -554,7 +584,7 @@ Mandatory before real mail—never weaken, fake or skip:
 
 | Check | Required evidence |
 | --- | --- |
-| Bootstrap & host isolation | Inventory, verified official installs, new-process launcher, safe rerun, non-admin runtime, isolated user-only nonsynced private state (verified encryption where required, or offline-risk disclosure on personal devices), OS credential retrieval under worker identity, TLS and wrong-account rejection. Temp-dir cleanup/uninstall test leaves unrelated files and private state untouched. |
+| Bootstrap & host isolation | Inventory, verified official installs, new-process launcher, safe rerun, non-admin runtime, isolated user-only nonsynced private state (verify local file/disk encryption only if the user chose it or stated an org rule requires it; otherwise a brief optional note suffices), OS credential retrieval under worker identity, TLS and wrong-account rejection. Temp-dir cleanup/uninstall test leaves unrelated files and private state untouched. |
 | Email intake | >1 batch plus additional mail copied read-only without mutating the mailbox, deduplicated across retries/restarts without loss, missing-folder/enrollment-error handling, plus a unit test verifying safe IMAP `UIDVALIDITY`-change handling when IMAP is selected. |
 | Local scrubbing | Installed local inference meets preset zero-leak, mandatory-hold, usefulness and latency targets on the synthetic corpus. Subject/body meaning, HTML-only and informational mail survive; decorative `cid:` logos and detached signatures strip without leaking filenames/`alt` or fetching remote resources; pasted screenshots, real attachments, non-image inline parts, empty-after-strip remote-image mail, errors, uncertain inputs and unrouted `.ics` invites hold. |
 | AI access boundary | Exposed/exported bytes contain no canaries or excluded metadata; for local clients/connectors/containers, the reading client's full enabled toolset reads a released copy while private canaries, histories, traversal/search, host-gateway routes and private services stay unreachable. Edits and revocation invalidate publication. |
@@ -563,12 +593,13 @@ Mandatory before real mail—never weaken, fake or skip:
 | Tool isolation & safe reporting | Scrubber, reading AI and installed app have no host shell/CLI tools, no issue-tracker credentials and no automatic crash/diagnostic uploads; apply section 6's coding-agent reporting flow whenever real setup or support problems arise. |
 | Selected extensions | Section 9 verification tests for each selected extension only. |
 
-### Hardening checks (deferred by default on personal setups)
+### Hardening checks (deferred by default on single-user setups)
 
-Do not block a fresh personal setup on these items (except where noted for a
-selected section 9 extension). Complete after core when wanted, or require
-relevant items before real use on unattended, shared, organizational or
-regulated hosts; record each as `passed` or `deferred` (never fake a pass):
+Do not block a single-user setup on these items (even for sensitive or
+patient-related email, except where noted for a selected section 9 extension).
+Complete after core only if the user wants them or states they are needed for
+unattended, shared or organization-managed hosts; record each as `passed` or
+`deferred` (never fake a pass):
 
 | Check | Hardening evidence |
 | --- | --- |
@@ -581,11 +612,12 @@ regulated hosts; record each as `passed` or `deferred` (never fake a pass):
 
 Require positive end-to-end results: at least one useful automatic release and
 real AI read must succeed (holding everything fails even with zero leaks).
-Report corpus size, outcomes, error/hold rate, usefulness, latency and resource
-use. Report bugs, deferred hardening, untested environments and user blockers
-separately; mocks prove only what they exercise. Never claim a universal
-installer. Rerun affected checks after changes while keeping unrelated valid
-evidence.
+Record corpus size, outcomes, error/hold rate, usefulness, latency and resource
+use in the receipt or test report, and share a brief plain-language summary in
+chat (offering full numbers if the user wants them). Record bugs, deferred
+hardening, untested environments and user blockers separately; mocks prove only
+what they exercise. Never claim a universal installer. Rerun affected checks
+after changes while keeping unrelated valid evidence.
 
 ## 8. Activate, demonstrate and hand over
 
@@ -595,9 +627,10 @@ protected private state (never in Git, chat or content-free diagnostics) binding
 build digests, effective config, model/prompt/policy versions, enrolled account,
 worker identity and exact AI route. Check all active stops.
 
-Real processing requires user authority for the selected scope plus satisfied
-privacy/org checks. If declined or blocked, stay paused, demo with synthetic
-data and mark live activation pending—never pressure the user for real mail.
+Real processing requires user authority for the selected scope plus passing
+Core checks (and any organizational rules the user stated). If declined or
+blocked, stay paused, demo with synthetic data and mark live activation
+pending—never pressure the user for real mail.
 
 When authorized, run a small real batch in local shadow mode without AI access.
 Have the user inspect scrub quality/holds locally and report short content-free
@@ -615,18 +648,22 @@ Walk the user through four actions before technical handover:
 4. Restart/reopen the installation (while running and while paused) and verify
    running state and persisted pauses both survive.
 
-Explain which installed local runtime/model scrubs mail, which service supplies
-it and how the AI reads released copies; have the user locate each app rather
-than mistaking a provider console for the workspace.
+Briefly show the user which local app scrubs mail, where it pulls mail from and
+how their AI opens processed copies—enough so they can locate each piece without
+mistaking a provider console for the workspace or wading through technical
+details.
 
 Leave a short local user runbook covering launchers/commands, scope, AI reading
 method, review steps, pause semantics, stop reasons, repair paths, startup/sleep
 behavior, privacy limits, retention, backup/restore, uninstall, update/rollback
 (if configured) and how to ask a coding agent to report a playbook or workspace
-problem. Keep bootstrap/resume commands, manifests, source, tests and evidence
-alongside it without requiring them for daily use.
+problem. Keep bootstrap/resume commands, manifests, source, tests and detailed
+evidence in local files alongside it without flooding chat or requiring them
+for daily use.
 
-Report what works, its evidence and what remains, distinguishing a synthetic
+Give a short, plain-language handover in chat covering what works, how to open
+and pause it, where the runbook lives and anything still pending (keeping full
+evidence, digests and versions in the setup receipt). Distinguish a synthetic
 demo, verified source integration, verified AI route, verified startup/recovery
 and authorized real-data operation. Call it `"installed and tested"` only after
 all four demos pass on the recipient's install (synthetic suffices); `"live and
