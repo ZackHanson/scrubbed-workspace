@@ -11,7 +11,7 @@ This guide (README) is for **You**, and the [PLAYBOOK](PLAYBOOK.md) is for the A
 
 ## Start here
 
-1. Open Claude or your preferred coding agent. It needs to edit files and run
+1. Open Claude or your preferred coding agent. It needs to be able to edit files and run
    commands on your computer. A chat-only model can help you get that set up first.
 2. Paste the prompt below.
 3. Answer its questions and follow the local sign-in or installation steps it
