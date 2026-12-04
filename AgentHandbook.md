@@ -34,6 +34,18 @@ PR mergeability before handing work back.
 
 ## Current work
 
+December 4: playbook version 2026-12-04.5 on `docs/concise-plain-guidance-and-encryption`
+tightens AI-to-user communication and encryption guidance across `PLAYBOOK.md`:
+keeps chat replies short and scannable in plain language (storing technical
+specs, receipts and detailed metrics in local files unless asked), clarifies
+the steering-vs-burden boundary so the AI handles behind-the-scenes stack and
+implementation details quietly while checking in briefly with one recommended
+default on big user-facing decisions, and makes extra local file/disk
+encryption strictly optional even for sensitive or patient-related email
+(mentioning it briefly once while assuming the user is unlikely to want it,
+without pushing or blocking setup/intake unless the user opts in or states an
+organizational requirement).
+
 December 4: playbook version 2026-12-04.4 on `neon-draft-1` drops the
 self-mocking coding-agent submission-tool harness from section 7's Core table
 (keeping the check that the scrubber, reading AI and installed app receive no
